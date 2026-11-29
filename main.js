@@ -1,15 +1,15 @@
-import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=4';
-import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=4';
-import { initCursor } from './cursor.js?v=4';
-import { createOrbitImages } from './orbitimages.js?v=4';
-import { createScrollStack } from './scrollstack.js?v=4';
-import { initSky, createSkyViewer } from './cielo.js?v=4';
+import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=5';
+import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=5';
+import { initCursor } from './cursor.js?v=5';
+import { createOrbitImages } from './orbitimages.js?v=5';
+import { createScrollStack } from './scrollstack.js?v=5';
+import { initSky, createSkyViewer } from './cielo.js?v=5';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const shuffle = a => [...a].sort(() => Math.random() - .5);
 const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VER = 4;
+const VER = 5;
 const U = f => encodeURI(f) + '?v=' + VER;   // la versión evita que el navegador use archivos viejos
 const GRAD = 'linear-gradient(135deg,#1c2a78,#4b2579 60%,#8a4bb8)';
 const inits = {};
@@ -30,7 +30,7 @@ function setBg(el, file, clear) {
 async function boot() {
   try { D = await (await fetch('content.json?v=' + VER)).json(); }
   catch (e) { $('#stage').innerHTML = '<p class="card">No se pudo cargar content.json. Abre la página desde GitHub Pages o un servidor local (python servir.py), no con doble clic.</p>'; return; }
-  window.__app = 4;
+  window.__app = 5;
   const M = D.meta;
   setClickSound(U(M.clickSound));
   document.addEventListener('click', click);
