@@ -1,9 +1,9 @@
-import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=1';
-import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=1';
-import { initCursor } from './cursor.js?v=1';
-import { createOrbitImages } from './orbitimages.js?v=1';
-import { createScrollStack } from './scrollstack.js?v=1';
-import { initSky, createSkyViewer } from './cielo.js?v=1';
+import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=2';
+import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=2';
+import { initCursor } from './cursor.js?v=2';
+import { createOrbitImages } from './orbitimages.js?v=2';
+import { createScrollStack } from './scrollstack.js?v=2';
+import { initSky, createSkyViewer } from './cielo.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -29,7 +29,7 @@ function setBg(el, file, clear) {
 async function boot() {
   try { D = await (await fetch('content.json')).json(); }
   catch (e) { $('#stage').innerHTML = '<p class="card">No se pudo cargar content.json. Abre la página desde GitHub Pages o un servidor local (python servir.py), no con doble clic.</p>'; return; }
-  window.__app = 1;
+  window.__app = 2;
   const M = D.meta;
   setClickSound(U(M.clickSound));
   document.addEventListener('click', click);
