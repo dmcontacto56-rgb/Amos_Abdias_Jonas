@@ -323,6 +323,20 @@
       "d": "Cine en familia",
       "t": "Mira con tus papás «Jonás el profeta» en Relatos del Antiguo Testamento.",
       "r": "Jonás 1–4"
+    },
+    {
+      "icon": "💌",
+      "d": "Mamá a la capilla",
+      "t": "Invita a tu mamá a venir contigo a la capilla y a las actividades.",
+      "r": "Amós 5:4",
+      "especial": true
+    },
+    {
+      "icon": "💧",
+      "d": "Camino al bautismo",
+      "t": "Cuéntale a tu mamá lo que aprendes y ora para que quiera bautizarse.",
+      "r": "2 Nefi 31:17–20",
+      "especial": true
     }
   ],
   "prometo": [

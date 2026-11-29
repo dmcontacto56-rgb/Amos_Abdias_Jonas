@@ -1,5 +1,5 @@
 /* style.css — Valientes: Amós, Abdías y Jonás «Buscad a Jehová y vivid» */
-:root{--v:12;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+:root{--v:13;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
 --b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
 --gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -507,3 +507,18 @@ body.calm #s-cover>.coverSea{transform:translateX(-50%)}
 
 /* cursor de pompa en TODA la página (también sobre video, botones, el corazón, la hoja de colorear y los cuadros de texto) */
 body.has-blob:not(.blob-off),body.has-blob:not(.blob-off) *{cursor:none!important}
+
+/* ---- misiones especiales (las asigna el maestro; no entran al dado) ---- */
+.weekGrid{grid-template-columns:repeat(5,1fr)}
+button.week.esp{border-color:#ffd23f;background:rgba(70,50,0,.42)}
+button.week.esp .lion{font-size:1.2rem}
+.espLabel{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;font:700 .92rem/1.25 var(--f-title);color:#ffe27a;border:2px dashed rgba(255,226,122,.45);border-radius:20px;background:rgba(40,28,0,.28)}
+@media (max-width:900px){.weekGrid{grid-template-columns:repeat(2,1fr)}}
+
+.weekStage{gap:8px;padding:10px 14px}
+button.week{padding:7px 10px}
+button.week .ico{font-size:1.4rem}
+button.week .wt{font-size:.82rem;line-height:1.24}
+button.week small{font-size:.82rem}
+.weekDraw{padding:8px 14px!important}
+.weekFoot .logo{width:44px}

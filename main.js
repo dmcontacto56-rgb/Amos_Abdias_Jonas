@@ -1,15 +1,15 @@
-import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=12';
-import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=12';
-import { initCursor } from './cursor.js?v=12';
-import { createOrbitImages } from './orbitimages.js?v=12';
-import { createScrollStack } from './scrollstack.js?v=12';
-import { initSky, createSkyViewer } from './cielo.js?v=12';
+import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=13';
+import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=13';
+import { initCursor } from './cursor.js?v=13';
+import { createOrbitImages } from './orbitimages.js?v=13';
+import { createScrollStack } from './scrollstack.js?v=13';
+import { initSky, createSkyViewer } from './cielo.js?v=13';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const shuffle = a => [...a].sort(() => Math.random() - .5);
 const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VER = 12;
+const VER = 13;
 const U = f => encodeURI(f) + '?v=' + VER;   // la versión evita que el navegador use archivos viejos
 const GRAD = 'linear-gradient(135deg,#1c2a78,#4b2579 60%,#8a4bb8)';
 const inits = {};
@@ -30,7 +30,7 @@ function setBg(el, file, clear) {
 async function boot() {
   try { D = await (await fetch('content.json?v=' + VER)).json(); }
   catch (e) { $('#stage').innerHTML = '<p class="card">No se pudo cargar content.json. Abre la página desde GitHub Pages o un servidor local (python servir.py), no con doble clic.</p>'; return; }
-  window.__app = 12;
+  window.__app = 13;
   const M = D.meta;
   setClickSound(U(M.clickSound));
   document.addEventListener('click', click);
@@ -264,18 +264,22 @@ async function boot() {
   inits['s-week'] = () => {
     const box = $('#week'); box.innerHTML = ''; let saved = [];
     try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { /* sin almacenamiento */ }
-    const fish = () => { const lit = [...box.children].map(x => x.classList.contains('lit')); $('#lions').innerHTML = lit.map(on => `<span class="${on ? 'zz' : ''}" title="${on ? 'Jonás en la playa' : 'Jonás en el pez'}">${on ? '🏖️' : '🐟'}</span>`).join(''); };
+    const cards = () => [...box.querySelectorAll('button.week')];
+    const fish = () => { const lit = cards().filter(x => !x.classList.contains('esp')).map(x => x.classList.contains('lit')); $('#lions').innerHTML = lit.map(on => `<span class="${on ? 'zz' : ''}" title="${on ? 'Jonás en la playa' : 'Jonás en el pez'}">${on ? '🏖️' : '🐟'}</span>`).join(''); };
+    const N = D.week.filter(w => !w.especial).length, done = () => box.querySelectorAll('.week:not(.esp).lit').length;
     const upd = () => {
-      const n = box.querySelectorAll('.lit').length;
-      $('#weekCount').textContent = `Jonás en la playa: ${n}/${D.week.length}` + (n === D.week.length ? ' 🏆 ¡Buscaste al Señor y viviste!' : '');
-      try { localStorage.setItem(KEY, JSON.stringify([...box.children].map(x => x.classList.contains('lit')))); } catch (e) { /* ok */ }
+      const n = done();
+      $('#weekCount').textContent = `Jonás en la playa: ${n}/${N}` + (n === N ? ' 🏆 ¡Buscaste al Señor y viviste!' : '');
+      try { localStorage.setItem(KEY, JSON.stringify(cards().map(x => x.classList.contains('lit')))); } catch (e) { /* ok */ }
       fish();
     };
     D.week.forEach((w, i) => {
-      const b = h('button', 'week tone' + (i % 5), `<span class="lion">${saved[i] ? '🏖️' : '🐟'}</span><span class="ico"></span><b></b><span class="wt"></span><small></small>`);
+      const esp = !!w.especial, mark = on => esp ? (on ? '✅' : '⭐') : (on ? '🏖️' : '🐟');
+      if (esp && !box.querySelector('.espLabel')) box.append(h('div', 'espLabel', '⭐ Misiones especiales: las asigna tu maestro'));
+      const b = h('button', 'week tone' + (i % 5) + (esp ? ' esp' : ''), `<span class="lion">${mark(saved[i])}</span><span class="ico"></span><b></b><span class="wt"></span><small></small>`);
       $('.ico', b).textContent = w.icon; $('b', b).textContent = w.d; $('.wt', b).textContent = w.t; $('small', b).textContent = w.r;
       b.classList.toggle('lit', !!saved[i]);
-      b.onclick = () => { const on = b.classList.toggle('lit'); $('.lion', b).textContent = on ? '🏖️' : '🐟'; if (on) { confettiFrom(b, 50); sparkFrom(b, 2.5); cheer(); } upd(); if (box.querySelectorAll('.lit').length === D.week.length) fanfare(); };
+      b.onclick = () => { const on = b.classList.toggle('lit'); $('.lion', b).textContent = mark(on); if (on) { confettiFrom(b, 50); sparkFrom(b, 2.5); cheer(); } upd(); if (done() === N) fanfare(); };
       box.append(b);
     });
     round = []; kidN = 0; $('#myMission').textContent = '🎲 Toca el dado: ¡a cada valiente le toca la misión que caiga!';
@@ -283,7 +287,7 @@ async function boot() {
   };
   // Dado: a cada valiente le toca la misión que caiga; no se repite ninguna hasta que salgan todas
   $('#dice').onclick = () => {
-    const btns = [...$('#week').children]; if (!btns.length) return;
+    const btns = [...$('#week').querySelectorAll('button.week:not(.esp)')]; if (!btns.length) return;   // las misiones especiales no entran al azar
     let aviso = '';
     if (round.length >= btns.length) { round = []; kidN = 0; btns.forEach(b => $('.kid', b)?.remove()); aviso = '🔄 ¡Ya salieron todas! Nueva ronda. '; }
     const pool = btns.map((_, i) => i).filter(i => !round.includes(i));
