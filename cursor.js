@@ -1,7 +1,7 @@
 /* Cursor "gota" en JavaScript puro: crece y cambia de color sobre lo tocable,
    respira y suelta burbujas cuando se queda quieto, y salpica al hacer clic. */
 export function initCursor(o = {}) {
-  const opt = { color: '#3B82F6', size: 44, trail: 16, lag: 0.55, splashCount: 0, splashSpeed: 0.5, splashSize: 0.5, ...o };
+  const opt = { color: '#3B82F6', size: 38, trail: 16, lag: 0.55, splashCount: 0, splashSpeed: 0.5, splashSize: 0.5, ...o };
   if (matchMedia('(pointer:coarse)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const c = document.createElement('canvas'); c.className = 'blob-cursor'; c.style.opacity = 0; document.body.append(c);
   const x = c.getContext('2d');
@@ -37,13 +37,24 @@ export function initCursor(o = {}) {
       const k = 1 - opt.lag;
       pts.forEach((p, i) => { const t = i ? pts[i - 1] : m; p.x += (t.x - p.x) * k; p.y += (t.y - p.y) * k; });
       const rgb = hue > .5 ? '201,123,240' : '59,130,246';
-      for (let i = pts.length - 1; i >= 0; i--) {
-        const p = pts[i], r = Math.max(1, (opt.size / 2) * grow * pulse * (1 - (i / pts.length) * 0.65));
-        const gr = x.createRadialGradient(p.x - r * .35, p.y - r * .35, r * .1, p.x, p.y, r);
-        gr.addColorStop(0, 'rgba(255,255,255,.7)'); gr.addColorStop(.45, `rgba(${rgb},.55)`); gr.addColorStop(1, `rgba(${rgb},.22)`);
-        x.fillStyle = gr; x.beginPath(); x.arc(p.x, p.y, r, 0, 6.28); x.fill();
-        if (i === 0) { x.strokeStyle = `rgba(${rgb},.85)`; x.lineWidth = 2; x.stroke(); }
+      /* canica translúcida: cuerpo casi transparente, borde de cristal, reflejos y un tinte suave (morado sobre lo tocable) */
+      for (let i = pts.length - 1; i >= 1; i--) {   // estela muy tenue
+        const p = pts[i], r = Math.max(1, (opt.size / 2) * grow * (1 - (i / pts.length) * 0.7));
+        x.globalAlpha = .045 * (1 - i / pts.length); x.fillStyle = `rgb(${rgb})`; x.beginPath(); x.arc(p.x, p.y, r, 0, 6.28); x.fill();
       }
+      x.globalAlpha = 1;
+      const p = pts[0], r = Math.max(2, (opt.size / 2) * grow * pulse);
+      const body = x.createRadialGradient(p.x, p.y, r * .25, p.x, p.y, r);
+      body.addColorStop(0, 'rgba(255,255,255,.015)'); body.addColorStop(.72, `rgba(${rgb},.06)`); body.addColorStop(1, `rgba(${rgb},.26)`);
+      x.fillStyle = body; x.beginPath(); x.arc(p.x, p.y, r, 0, 6.28); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.4; x.beginPath(); x.arc(p.x, p.y, r - .7, 0, 6.28); x.stroke();      // borde de cristal
+      x.strokeStyle = `rgba(${rgb},.35)`; x.lineWidth = 1; x.beginPath(); x.arc(p.x, p.y, r - 3.2, 0, 6.28); x.stroke();                // sombra interior
+      const cs = x.createRadialGradient(p.x + r * .42, p.y + r * .48, 0, p.x + r * .42, p.y + r * .48, r * .55);                        // luz que atraviesa la canica
+      cs.addColorStop(0, 'rgba(255,255,255,.28)'); cs.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = cs; x.beginPath(); x.arc(p.x, p.y, r - 1, 0, 6.28); x.fill();
+      x.save(); x.translate(p.x - r * .38, p.y - r * .42); x.rotate(-.7);                                                                 // reflejo principal
+      const hg = x.createRadialGradient(0, 0, 0, 0, 0, r * .42); hg.addColorStop(0, 'rgba(255,255,255,.9)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = hg; x.beginPath(); x.ellipse(0, 0, r * .3, r * .17, 0, 0, 6.28); x.fill(); x.restore();
       bub.forEach(b => { b.y -= b.v; b.x += Math.sin(b.y / 12) * .6; b.life -= 0.012; });
       bub = bub.filter(b => b.life > 0);
       bub.forEach(b => { x.globalAlpha = b.life * .7; x.strokeStyle = '#24B5EF'; x.lineWidth = 1.5; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 6.28); x.stroke(); });
