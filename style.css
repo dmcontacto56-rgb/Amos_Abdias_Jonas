@@ -1,5 +1,5 @@
 /* style.css — Valientes: Amós, Abdías y Jonás «Buscad a Jehová y vivid» */
-:root{--v:9;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+:root{--v:10;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
 --b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
 --gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -502,3 +502,5 @@ button.week .kid{position:absolute;right:10px;bottom:8px;background:linear-gradi
 #s-cover .coverImg{transform:translate3d(calc(var(--px,0) * -22px),calc(var(--py,0) * -14px),0) scale(1.07);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 body.calm #s-cover .coverImg{transform:scale(1.07)}
 body.calm #s-cover>.coverSea{transform:translateX(-50%)}
+/* frase clave: letras doradas y en negrita con subrayado fino debajo (sin fondo que tape el texto) */
+.mcard .verseRead mark,.mcard mark{background:none;color:#ffe27a;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,226,122,.8);text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 4px rgba(40,10,60,.7);padding:0}
