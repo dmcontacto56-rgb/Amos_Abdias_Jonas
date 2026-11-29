@@ -122,7 +122,7 @@ async function boot() {
     const V = D.video, box = $('#videoBox'); box.innerHTML = '';
     $('#videoHint').textContent = V.hint; $('#videoRef').textContent = V.ref || '';
     if (V.youtube) { const f = h('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(V.youtube) + '?rel=0'; f.allow = 'accelerometer; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = V.t; box.append(f); }
-    else if (V.file) { const v = h('video'); v.src = U(V.file); v.controls = true; v.preload = 'metadata'; box.append(v); }
+    else if (V.file) { const v = h('video'); v.src = U(V.file) + '#t=0.5'; v.controls = true; v.preload = 'auto'; v.playsInline = true; box.append(v); }
     else { const p = h('p', 'note'); p.textContent = '🎬 ' + V.empty; box.append(p); }
   };
   window.__vidStop = () => { const b = $('#videoBox'); b.querySelector('video')?.pause(); const f = b.querySelector('iframe'); if (f) { const s = f.src; f.src = ''; f.src = s; } };

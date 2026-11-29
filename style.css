@@ -377,3 +377,36 @@ section[data-off]{display:none!important}
 .apTitle{margin:6px 0 0;font:700 1.25rem var(--f-title);color:#ffd7a6;text-align:center}
 .apVis{font-size:1.25rem;font-weight:800;text-align:center;margin:0 0 6px}
 .videoBox video{object-fit:contain;background:#000}
+
+/* ---- v2: cristal nocturno — barras y tarjetas transparentes, cielo casi negro ---- */
+body{background:#01030d}
+.top,.bottom{background:rgba(2,5,20,.28);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border-color:rgba(160,180,255,.2);color:#eaf0ff}
+.top .brand span{filter:brightness(1.4)}
+.timer{background:rgba(255,255,255,.1);color:#fff}
+.top button.ghost,.bottom button.ghost,.head .rs,.rs{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.28);box-shadow:none}
+#label,.bottom small,.bottom span{color:#cfd8ff}
+.dots i{background:rgba(255,255,255,.3)}.dots i.on{background:#c97bf0}
+#s-templo .card,#s-apply .card,#s-color .card,#s-week .card,#s-christ .card{background:rgba(5,9,34,.4);border-color:rgba(170,190,255,.3);color:#f1f4ff;box-shadow:0 6px 22px rgba(0,0,10,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#stage #s-templo .card .note,#stage #s-apply .card .note,#stage #s-color .card .note,#stage #s-week .card .note,#stage #s-templo .note,#stage #s-week .note{color:#d9d2ff}
+#s-templo .temploItem .tv{color:#cbbfff}#s-templo .temploItem .tv small{color:#ffb25e}
+#s-templo .temploPics figure{background:rgba(5,9,34,.4);border-color:rgba(170,190,255,.3)}
+#s-templo .temploPics figcaption{color:#eef1ff}
+#s-templo .apVis{color:#fff}
+.bgscroll,.scroll-stack.bgstack{background-color:transparent}
+button.week{background:rgba(5,9,34,.42);color:#f1f4ff;border-color:rgba(170,190,255,.35);box-shadow:0 6px 18px rgba(0,0,10,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+button.week small{color:#d3cbff}
+button.week:not(.lit) .ref,button.week:not(.lit) i{color:#ffb25e}
+#s-color .colorTools{background:rgba(5,9,34,.45);border:1px solid rgba(170,190,255,.25)}
+#s-color .lbl{color:#cfd8ff}
+#s-color .modeBtn:not(.on){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+#s-apply .opt{background:rgba(255,255,255,.08);color:#f1f4ff;border-color:rgba(170,190,255,.4);box-shadow:none}
+#s-apply .opt:hover{background:rgba(255,255,255,.16)}
+#s-apply .opt.sel{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+#s-apply .reflect,#s-apply .reflect *{color:#f1f4ff}
+#s-apply .reflect{background:rgba(255,255,255,.07)}
+/* video: tamaño natural (sin deformar), lo más grande que quepa */
+.videoBox{aspect-ratio:auto;max-height:none;background:transparent;display:block;overflow:visible}
+.videoBox video{position:static;display:block;margin:0 auto;width:min(100%,calc((100vh - 290px) * 2));height:auto;aspect-ratio:2/1;object-fit:contain;border-radius:14px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.videoBox iframe{position:static;display:block;margin:0 auto;width:min(100%,calc((100vh - 290px) * 16 / 9));aspect-ratio:16/9;height:auto}
+#s-video .card{background:rgba(5,9,34,.4);border-color:rgba(170,190,255,.3);color:#f1f4ff;backdrop-filter:blur(3px)}
+#stage #s-video .note,#stage #s-video .cap{color:#d9d2ff}

@@ -392,7 +392,7 @@
     "missing": "No se encontró la música. Verifica que himno.mp3 esté en la carpeta."
   },
   "templo": {
-    "intro": "Hoy leímos de tres profetas… ¿y qué tiene que ver el templo con ellos? ¡Mucho! Es el lugar donde se juntan todas las ideas de la clase.",
+    "intro": "Tres profetas, un mismo lugar: el templo. Veamos cómo se une todo.",
     "cap1": "Un templo en construcción: se levanta con esfuerzo y cuidado",
     "cap2": "Poco a poco se termina la Casa del Señor",
     "items": [
@@ -401,38 +401,38 @@
         "t": "Amós: buscar al Señor",
         "ref": "Amós 5:4, 8",
         "verse": "«Buscadme y viviréis».",
-        "text": "Amós invitó a buscar a Jehová, el que hizo las Pléyades y el Orión. El templo es la Casa del Señor: allí lo buscamos con reverencia. En cada templo está escrito «Santidad al Señor» (Apéndice B)."
+        "text": "El templo es la Casa del Señor: allí lo buscamos con reverencia. Dice «Santidad al Señor»."
       },
       {
         "icon": "🌟",
         "t": "Abdías: salvadores en el monte Sion",
         "ref": "Abdías 1:21",
         "verse": "«Y subirán salvadores al monte Sion».",
-        "text": "El presidente Hinckley explicó que somos salvadores en el monte Sion cuando hacemos en el templo las ordenanzas por los que ya murieron (Ven, sígueme). Es hacer, como Jesús, algo que otros no pueden hacer por sí mismos (Apéndice B)."
+        "text": "Somos salvadores cuando hacemos en el templo la obra por quienes ya murieron (presidente Hinckley)."
       },
       {
         "icon": "🐟",
         "t": "Jonás: una oración que llega al templo",
         "ref": "Jonás 2:7",
         "verse": "«…mi oración llegó hasta ti, hasta tu santo templo».",
-        "text": "Jonás estaba muy lejos, dentro del pez, y aun así se acordó de Jehová y Él lo escuchó. El templo nos recuerda que el Señor no se da por vencido: siempre hay otra oportunidad para volver (Ven, sígueme)."
+        "text": "Aun lejos, dentro del pez, el Señor lo escuchó. Siempre hay otra oportunidad."
       },
       {
         "icon": "🛤️",
         "t": "La senda de los convenios",
         "ref": "2 Nefi 31:17–20",
         "verse": "El bautismo es la puerta; la senda sigue.",
-        "text": "Después del bautismo hay más convenios, entre ellos los del templo. El presidente Nelson la llama «la senda de los convenios» de regreso a casa (Apéndice B)."
+        "text": "Después del bautismo hacemos más convenios, como los del templo."
       },
       {
         "icon": "🌳",
         "t": "Nuestra familia, unida",
         "ref": "Doctrina y Convenios 128:18",
-        "verse": "«Sin ellos nosotros no podemos perfeccionarnos, ni ellos pueden perfeccionarse sin nosotros».",
-        "text": "En el templo podemos ser bautizados por nuestros antepasados y ser sellados a nuestra familia. Por eso el árbol de tu familia importa tanto (Apéndice B)."
+        "verse": "Nosotros y nuestros antepasados nos necesitamos.",
+        "text": "En el templo nos bautizamos por ellos y la familia se une."
       }
     ],
-    "resumen": "Dios nos busca como buscó a Nínive → nosotros lo buscamos a Él → hacemos convenios → el templo nos une a Él y a nuestra familia.",
+    "resumen": "Dios nos busca → lo buscamos → hacemos convenios → el templo une a la familia.",
     "pregunta": "👉 Piensa: ¿a quién te gustaría ayudar algún día a llegar al templo?"
   },
   "temploAp": {
@@ -440,58 +440,58 @@
     "items": [
       {
         "icon": "🌱",
-        "tema": "Fe y arrepentimiento: crecer como un árbol",
+        "tema": "Fe y arrepentimiento",
         "visual": "🌱 → 🌿 → 🌳",
-        "ejemplo": "Una semilla necesita agua, tierra y sol para crecer. Nosotros crecemos cerca de Dios cuando tenemos fe en Jesucristo y nos arrepentimos cada día. ¿Qué cosas nos ayudan a crecer?",
+        "ejemplo": "Una semilla necesita agua, tierra y sol. Nosotros crecemos con fe y arrepentimiento cada día. ¿Qué nos ayuda a crecer?",
         "ref": "Apéndice B · 2 Nefi 31 · Artículo de Fe 1:4"
       },
       {
         "icon": "💧",
-        "tema": "El bautismo: Jesús nos dio el ejemplo",
+        "tema": "El bautismo",
         "visual": "🏞️ 💧 🕊️",
-        "ejemplo": "Jesús fue bautizado aunque no tenía pecados, para ser nuestro ejemplo. Hagamos dos listas: «Mis promesas a Dios» y «Las promesas que Dios me hace». ¿Cuáles encuentras?",
+        "ejemplo": "Jesús se bautizó para darnos el ejemplo. Hagamos dos listas: mis promesas a Dios y las que Él me hace.",
         "ref": "Apéndice B · Mateo 3:13–17 · Mosíah 18:10, 13 · D. y C. 20:37"
       },
       {
         "icon": "🕊️",
-        "tema": "La confirmación: el don del Espíritu Santo",
+        "tema": "La confirmación",
         "visual": "💌 ✉️ 📞 → 💭 ❤️",
-        "ejemplo": "A un amigo lejano le hablamos con una carta o por teléfono. El Espíritu Santo nos habla a la mente y al corazón. Al ser confirmados somos miembros de la Iglesia y podemos tener Su compañía. ¿Cuándo has sentido Su susurro?",
-        "ref": "Apéndice B · D. y C. 20:77; 6:22–23"
+        "ejemplo": "Al ser confirmados recibimos el don del Espíritu Santo, que nos habla al corazón. ¿Cuándo has sentido Su susurro?",
+        "ref": "Apéndice B · D. y C. 20:77"
       },
       {
         "icon": "🍞",
-        "tema": "La Santa Cena: recordar siempre a Jesús",
+        "tema": "La Santa Cena",
         "visual": "🍞 💧 → «Prometo…»",
-        "ejemplo": "Hay cosas que siempre recordamos hacer, como amarrarnos los zapatos o lavarnos las manos. En la Santa Cena prometemos recordar siempre a Jesús, tomar Su nombre y guardar Sus mandamientos. Completa: «Prometo…».",
+        "ejemplo": "Recordamos siempre a Jesús, tomamos Su nombre y guardamos Sus mandamientos. Completa: «Prometo…».",
         "ref": "Apéndice B · Moroni 4:3 · D. y C. 20:77, 79"
       },
       {
         "icon": "🔑",
         "tema": "El sacerdocio y sus llaves",
         "visual": "🔑 → 🚪 ✨",
-        "ejemplo": "Un auto o una puerta no se abren sin la llave. Las llaves del sacerdocio son la autoridad para dirigir la obra del Señor. Por el poder del sacerdocio recibimos ordenanzas: bautismo, confirmación y Santa Cena.",
+        "ejemplo": "Sin llave no se abre una puerta. Las llaves del sacerdocio dirigen la obra del Señor y nos dan las ordenanzas.",
         "ref": "Apéndice B · D. y C. 65:2 · 3 Nefi 11 · Moroni 2; 4–5"
       },
       {
         "icon": "🏠",
         "tema": "El templo es la Casa del Señor",
         "visual": "🏛️ ✨ «Santidad al Señor: La Casa del Señor»",
-        "ejemplo": "Mira la lámina del templo y piensa: ¿qué lo hace tan especial? En cada templo está escrita esta frase. ¿Por qué se le llama la Casa del Señor?",
+        "ejemplo": "En cada templo dice «Santidad al Señor». ¿Por qué es la Casa del Señor?",
         "ref": "Apéndice B · D. y C. 97:15–17"
       },
       {
         "icon": "🤝",
         "tema": "En el templo hacemos convenios con Dios",
         "visual": "🚪 → 🛤️ → 🏛️",
-        "ejemplo": "Dibujamos una puerta que lleva a una senda. El bautismo es la puerta; después seguimos caminando y hacemos más convenios, entre ellos los del templo. ¿Por qué ayuda tener una senda por la cual caminar?",
+        "ejemplo": "El bautismo es la puerta; luego sigue la senda con más convenios, como los del templo.",
         "ref": "Apéndice B · 2 Nefi 31:17–20"
       },
       {
         "icon": "🌳",
-        "tema": "En el templo nos bautizamos por nuestros antepasados",
+        "tema": "Bautismo por los antepasados",
         "visual": "🌱 Antepasados · 🧒 Tú · 🍃 Descendientes",
-        "ejemplo": "Piensa en algo que alguien hizo por ti y que tú no podías hacer solo. En el templo hacemos eso por quienes ya murieron, como Jesús lo hizo por nosotros. Nuestro árbol: raíces, tronco y ramas.",
+        "ejemplo": "Alguien hizo algo por ti que no podías hacer solo. En el templo lo hacemos por nuestros antepasados.",
         "ref": "Apéndice B · D. y C. 128:18"
       }
     ]
