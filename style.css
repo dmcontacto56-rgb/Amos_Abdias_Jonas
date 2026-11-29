@@ -1,5 +1,5 @@
 /* style.css — Valientes: Amós, Abdías y Jonás «Buscad a Jehová y vivid» */
-:root{--v:10;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+:root{--v:11;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
 --b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
 --gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -8,7 +8,7 @@ body{font:18px/1.5 var(--f-body);color:var(--ink);overflow:hidden;
 background:radial-gradient(circle at 15% 10%,#cfe9ff,transparent 45%),radial-gradient(circle at 90% 20%,#f0d8ff,transparent 45%),radial-gradient(circle at 50% 100%,#ffe2c6,transparent 50%),#f3f8ff;
 padding-top:env(safe-area-inset-top,0)}
 body.has-blob,body.has-blob *{cursor:none}
-body.has-blob video,body.has-blob iframe,body.has-blob input,body.has-blob textarea,body.blob-off,body.blob-off *{cursor:auto}
+body.has-blob iframe,body.blob-off,body.blob-off *{cursor:auto}
 .c1{color:var(--b1)}.c2{color:#0b8fc2}.c3{color:#b04fe0}.c4{color:#6f62d6}.c5{color:#e2721b}
 h1,h2,h3{font-family:var(--f-title);margin:.2em 0;line-height:1.1}
 .t{font-weight:700;text-shadow:0 3px 0 rgba(255,255,255,.9),0 6px 14px rgba(8,135,245,.18)}
@@ -504,3 +504,6 @@ body.calm #s-cover .coverImg{transform:scale(1.07)}
 body.calm #s-cover>.coverSea{transform:translateX(-50%)}
 /* frase clave: letras doradas y en negrita con subrayado fino debajo (sin fondo que tape el texto) */
 .mcard .verseRead mark,.mcard mark{background:none;color:#ffe27a;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,226,122,.8);text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 4px rgba(40,10,60,.7);padding:0}
+
+/* cursor de pompa en TODA la página (también sobre video, botones, el corazón, la hoja de colorear y los cuadros de texto) */
+body.has-blob:not(.blob-off),body.has-blob:not(.blob-off) *{cursor:none!important}

@@ -10,7 +10,7 @@ export function initCursor(o = {}) {
   const HOT = 'button,a,.rv,.opt,.chip,.dots i,[role=button]';
   const resize = () => { const d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0); };
   addEventListener('resize', resize); resize();
-  const native = t => !!(t && t.closest && t.closest('video,iframe,input,select,textarea'));
+  const native = t => !!(t && t.closest && t.closest('iframe'));
   const hide = on => { c.style.opacity = on ? 0 : 1; document.body.classList.toggle('blob-off', on); };
   addEventListener('pointermove', e => {
     if (!document.body.classList.contains('has-blob')) { document.body.classList.add('has-blob'); pts.forEach(p => { p.x = e.clientX; p.y = e.clientY; }); }
