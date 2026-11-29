@@ -1,0 +1,507 @@
+{
+  "meta": {
+    "clickSound": "gota-de-agua.mp3",
+    "logo": "Nuevo-Simbolo-de-la-Iglesia.webp",
+    "cover": "Jonás en la playa de ninive. por Daniel Leweis.jpg",
+    "templo": "Templo.png",
+    "ninive": "Jonás y la ballena.jpeg",
+    "hoja": "a colorear.png",
+    "cristo": "Cristo.png",
+    "himno": "himno.mp3",
+    "templo1": "Templo 1.webp",
+    "templo2": "Templo 2.webp",
+    "videoFile": "Jesús perdona pecados y sana a un paralítico.mp4"
+  },
+  "pending": [
+    "himno"
+  ],
+  "cards": [
+    {
+      "icon": "📣",
+      "title": "Dios habla por Sus profetas",
+      "ref": "Amós 3:7",
+      "mark": "sus siervos los profetas",
+      "v": "Porque no hará nada Jehová el Señor sin que revele su secreto a sus siervos los profetas.",
+      "q": "¿Quién es el profeta hoy y qué nos ha pedido?",
+      "u": "¿Qué crees que quiere decir que el Señor «revela su secreto» a los profetas?"
+    },
+    {
+      "icon": "🔁",
+      "title": "«No os volvisteis a mí»",
+      "ref": "Amós 4:6",
+      "mark": "no os volvisteis a mí",
+      "v": "Yo también os hice estar a diente limpio en todas vuestras ciudades, y hubo falta de pan en todos vuestros pueblos; pero no os volvisteis a mí, dice Jehová.",
+      "q": "¿A quién acudes tú primero cuando tienes un problema?",
+      "u": "¿Qué esperaba el Señor que hicieran los israelitas cuando les faltaba el pan?"
+    },
+    {
+      "icon": "🔍",
+      "title": "Buscad al Señor",
+      "ref": "Amós 5:4",
+      "mark": "Buscadme y viviréis",
+      "v": "Pero así dice Jehová a la casa de Israel: Buscadme y viviréis;",
+      "q": "¿Cómo puedes buscar al Señor esta semana?",
+      "u": "¿Qué promete el Señor a los que lo buscan?"
+    },
+    {
+      "icon": "🐄",
+      "title": "Un pastor llamado por Dios",
+      "ref": "Amós 7:14–15",
+      "mark": "soy boyero",
+      "v": "Entonces respondió Amós, y dijo a Amasías: No soy profeta ni soy hijo de profeta, sino que soy boyero y recojo higos silvestres; y Jehová me tomó de detrás del ganado, y me dijo Jehová: Ve y profetiza a mi pueblo Israel.",
+      "q": "¿Necesitas ser alguien famoso para servir a Dios?",
+      "u": "¿Qué trabajo tenía Amós antes de ser profeta? ¿Quién lo llamó?"
+    },
+    {
+      "icon": "🍞",
+      "title": "Hambre de la palabra",
+      "ref": "Amós 8:11",
+      "mark": "de oír la palabra de Jehová",
+      "v": "He aquí, vienen días, dice Jehová el Señor, en los cuales enviaré hambre a la tierra, no hambre de pan ni sed de agua, sino de oír la palabra de Jehová.",
+      "q": "¿Qué hace que tu espíritu «tenga hambre»? ¿Con qué se llena?",
+      "u": "¿De qué hambre habla el Señor? ¿Es hambre de pan?"
+    },
+    {
+      "icon": "⛰️",
+      "title": "Salvadores en el monte de Sion",
+      "ref": "Abdías 1:21",
+      "mark": "subirán salvadores al monte Sion",
+      "v": "Y subirán salvadores al monte Sion para juzgar al monte de Esaú; y el reino será de Jehová.",
+      "q": "¿Qué podemos hacer en el templo por nuestros antepasados?",
+      "u": "¿Qué crees que significa ser «salvador» en el monte Sion?"
+    },
+    {
+      "icon": "⛵",
+      "title": "Jonás huye",
+      "ref": "Jonás 1:3",
+      "mark": "para huir de la presencia de Jehová",
+      "v": "Pero Jonás se levantó para huir de la presencia de Jehová a Tarsis, y descendió a Jope y halló una nave que partía para Tarsis; y pagando su pasaje, entró en ella para irse con ellos a Tarsis, lejos de la presencia de Jehová.",
+      "q": "¿Se puede uno esconder del Señor?",
+      "u": "¿Hacia dónde debía ir Jonás y hacia dónde fue?"
+    },
+    {
+      "icon": "🐟",
+      "title": "Una oración desde el pez",
+      "ref": "Jonás 2:2",
+      "mark": "Clamé en mi angustia a Jehová, y él me oyó",
+      "v": "y dijo: Clamé en mi angustia a Jehová, y él me oyó; desde el seno del Seol clamé, y mi voz oíste.",
+      "q": "¿Cuándo has sentido que el Padre Celestial escucha tu oración?",
+      "u": "¿Dónde estaba Jonás cuando clamó al Señor y qué pasó?"
+    },
+    {
+      "icon": "2️⃣",
+      "title": "Una segunda oportunidad",
+      "ref": "Jonás 3:1",
+      "mark": "por segunda vez",
+      "v": "Y vino la palabra de Jehová por segunda vez a Jonás, diciendo:",
+      "q": "¿Cómo te sientes cuando alguien te da otra oportunidad?",
+      "u": "¿Qué le dijo el Señor a Jonás la segunda vez?"
+    },
+    {
+      "icon": "💙",
+      "title": "Dios tiene piedad de todos",
+      "ref": "Jonás 4:11",
+      "mark": "¿Y no tendré yo piedad de Nínive…?",
+      "v": "¿Y no tendré yo piedad de Nínive, aquella gran ciudad donde hay más de ciento veinte mil personas que no saben discernir entre su mano derecha y su mano izquierda, y muchos animales?",
+      "q": "¿Hay alguien a quien te cueste perdonar? ¿Qué haría Jesús?",
+      "u": "¿Por qué el Señor tenía compasión de Nínive?"
+    }
+  ],
+  "senda": [
+    {
+      "icon": "🚪",
+      "t": "La puerta: fe y arrepentimiento",
+      "d": "Los hombres de Nínive «creyeron a Dios» y «se volvieron de su mal camino». Con fe y arrepentimiento empieza la senda (2 Nefi 31:17–20).",
+      "r": "Jonás 3:5, 10",
+      "q": "¿Qué es arrepentirse?"
+    },
+    {
+      "icon": "💧",
+      "t": "Bautismo y confirmación",
+      "d": "Hacemos promesas con el Padre Celestial y Él nos promete bendiciones.",
+      "r": "Mosíah 18:8–10, 13",
+      "q": "¿Qué promesas hacemos?"
+    },
+    {
+      "icon": "🕊️",
+      "t": "El Espíritu Santo me habla",
+      "d": "Dios llamó a Jonás y, después, le habló «por segunda vez». Cuando volvemos a Él, nos sigue guiando.",
+      "r": "Jonás 1:2; 3:1",
+      "q": "¿Cómo sientes al Espíritu?"
+    },
+    {
+      "icon": "🍞",
+      "t": "La Santa Cena",
+      "d": "Cada semana volvemos a prometer que siempre recordaremos al Salvador. ¡Juega a decir «Prometo…» y completa la frase!",
+      "r": "Doctrina y Convenios 20:77, 79",
+      "q": "¿Qué prometes tú cada domingo?"
+    },
+    {
+      "icon": "🏛️",
+      "t": "El templo, la Casa del Señor",
+      "d": "En el templo dice: «Santidad al Señor: La Casa del Señor». Allí subirán «salvadores al monte Sion» por sus antepasados (Abdías 1:21).",
+      "r": "Doctrina y Convenios 97:15–17",
+      "q": "¿Qué te gustaría hacer algún día en el templo?"
+    }
+  ],
+  "sendaQ": [
+    "¿En qué parte de la senda estás tú?",
+    "¿Qué paso quieres dar esta semana?"
+  ],
+  "match": [
+    [
+      "🦁 El león que ruge",
+      "El Señor habla por Sus profetas (Amós 3:8)"
+    ],
+    [
+      "📏 La plomada de albañil",
+      "El Señor ve si vamos derechos (Amós 7:8)"
+    ],
+    [
+      "🍞 El hambre",
+      "Necesitamos la palabra de Dios (Amós 8:11)"
+    ],
+    [
+      "🌊 El arroyo impetuoso",
+      "La justicia que nunca deja de correr (Amós 5:24)"
+    ],
+    [
+      "🦅 El águila entre las estrellas",
+      "El orgullo nos hace caer (Abdías 1:3–4)"
+    ],
+    [
+      "⛰️ Salvadores en el monte de Sion",
+      "La obra del templo por nuestros antepasados (Abdías 1:21)"
+    ],
+    [
+      "🐟 El gran pez",
+      "El Señor nos rescata y nos da otra oportunidad (Jonás 1:17; 3:1)"
+    ],
+    [
+      "🌿 La calabacera",
+      "Dios tiene piedad de todos (Jonás 4:10–11)"
+    ]
+  ],
+  "apply": [
+    {
+      "s": "Tu mamá te pide ayudar a lavar los trastes justo cuando ibas a jugar.",
+      "o": [
+        {
+          "t": "Ayudo primero y luego juego.",
+          "r": "Obedecer a la primera nos ahorra «barcos y tormentas» (Jonás 1:3; 3:1)."
+        },
+        {
+          "t": "Digo «ahorita» y me escondo.",
+          "r": "Jonás también quiso esconderse… pero el Señor lo encontró (Jonás 1:3)."
+        },
+        {
+          "t": "Ayudo, pero de mala gana.",
+          "r": "¡Ya diste el paso! Ahora intenta hacerlo con alegría."
+        }
+      ]
+    },
+    {
+      "s": "Un compañero que se burló de ti te pide perdón.",
+      "o": [
+        {
+          "t": "Lo perdono de corazón.",
+          "r": "Dios es «clemente y piadoso» y quiere que seamos como Él (Jonás 4:2)."
+        },
+        {
+          "t": "Le digo que sí, pero sigo enojado.",
+          "r": "Perdonar a veces lleva tiempo; pídele ayuda al Padre Celestial."
+        },
+        {
+          "t": "No lo perdono.",
+          "r": "Jonás también se enojó cuando Dios perdonó a Nínive. Mira lo que el Señor le enseñó (Jonás 4:11)."
+        }
+      ]
+    },
+    {
+      "s": "Rompiste algo en casa y nadie se dio cuenta.",
+      "o": [
+        {
+          "t": "Lo digo y pido perdón.",
+          "r": "Nínive «se volvió de su mal camino» y Dios tuvo misericordia (Jonás 3:10)."
+        },
+        {
+          "t": "Lo escondo.",
+          "r": "Esconderse no arregla las cosas; el Señor siempre ve (Jonás 1:3)."
+        },
+        {
+          "t": "Espero a ver si alguien pregunta.",
+          "r": "Ser valiente es decir la verdad antes de que pregunten."
+        }
+      ]
+    },
+    {
+      "s": "En internet te aparece un video que sabes que no está bien.",
+      "o": [
+        {
+          "t": "Lo cierro y busco algo bueno.",
+          "r": "«Buscadme y viviréis» (Amós 5:4)."
+        },
+        {
+          "t": "Lo veo «solo un poquito».",
+          "r": "Un poquito también nos aleja; vuelve rápido al Señor (Amós 4:6)."
+        },
+        {
+          "t": "Le aviso a mis papás.",
+          "r": "¡Excelente! Pedir ayuda también es buscar al Señor."
+        }
+      ]
+    },
+    {
+      "s": "En la escuela te preguntan por qué vas a la Iglesia y te da pena contestar.",
+      "o": [
+        {
+          "t": "Cuento algo sencillo de lo que creo.",
+          "r": "Amós era un pastor sencillo y el Señor lo mandó a hablar (Amós 7:14–15)."
+        },
+        {
+          "t": "Cambio de tema.",
+          "r": "Está bien sentir pena; ora para tener valor la próxima vez."
+        },
+        {
+          "t": "Lo invito a la Primaria.",
+          "r": "¡Eres un misionero! «La salvación pertenece a Jehová» (Jonás 2:9)."
+        }
+      ]
+    }
+  ],
+  "applyHome": "¿En qué cosa te ha dado el Señor una segunda oportunidad?",
+  "arbol": {
+    "raices": "Antepasados",
+    "tronco": "Tú",
+    "ramas": "Descendientes",
+    "dyc": "Pues sin ellos [nuestros antepasados] nosotros no podemos perfeccionarnos, ni ellos pueden perfeccionarse sin nosotros",
+    "dycRef": "Doctrina y Convenios 128:18",
+    "abd": "Y subirán salvadores al monte Sion para juzgar al monte de Esaú; y el reino será de Jehová.",
+    "abdRef": "Abdías 1:21",
+    "q": "¿En qué nos parecemos a Jesús cuando hacemos por alguien lo que no puede hacer por sí mismo?"
+  },
+  "week": [
+    {
+      "icon": "🙏",
+      "d": "Ora cada noche",
+      "t": "Dale gracias al Padre Celestial porque te escucha.",
+      "r": "Jonás 2:2"
+    },
+    {
+      "icon": "📖",
+      "d": "Un versículo al día",
+      "t": "Lee un versículo diario para quitarte el «hambre».",
+      "r": "Amós 8:11"
+    },
+    {
+      "icon": "🔁",
+      "d": "A la primera",
+      "t": "Haz a la primera algo que te pidan tus papás.",
+      "r": "Jonás 3:1"
+    },
+    {
+      "icon": "💙",
+      "d": "Perdona",
+      "t": "Perdona a alguien, como Dios perdonó a Nínive.",
+      "r": "Jonás 4:11"
+    },
+    {
+      "icon": "🌳",
+      "d": "Un antepasado",
+      "t": "Con tus papás, busca el nombre de un antepasado.",
+      "r": "Doctrina y Convenios 128:18"
+    },
+    {
+      "icon": "🏛️",
+      "d": "Mira el templo",
+      "t": "Mira una foto del templo y platica qué promesas haces en la senda de los convenios.",
+      "r": "Abdías 1:21"
+    },
+    {
+      "icon": "🎬",
+      "d": "Cine en familia",
+      "t": "Mira con tus papás «Jonás el profeta» en Relatos del Antiguo Testamento (Biblioteca del Evangelio).",
+      "r": "Jonás 1–4"
+    }
+  ],
+  "prometo": [
+    "Prometo recordar siempre a Jesucristo.",
+    "Prometo orar cada día.",
+    "Prometo ser amable con mi familia.",
+    "Prometo guardar los mandamientos.",
+    "Prometo tratar de volver al Señor cuando me equivoque."
+  ],
+  "cielo": {
+    "verse": "¿Podrás tú atar los lazos de las Pléyades o desatarás las ligaduras del Orión?",
+    "ref": "Job 38:31",
+    "job": "¿Podrás tú atar los lazos de las Pléyades o desatarás las ligaduras del Orión?",
+    "jobRef": "Job 38:31",
+    "views": {
+      "all": "Amós cuidaba ganado y recogía higos; de noche veía muchas estrellas. Nos invita a buscar a Jehová, el que las hizo. 👆 Toca el nombre de una estrella o elige una constelación.",
+      "pleiades": "Las Pléyades son un grupo de estrellas muy juntitas. A simple vista se ven unas 6 o 7, pero en realidad son cientos. ¡El Señor hizo muchas más cosas de las que podemos ver!",
+      "orion": "En Orión hay tres estrellas en fila: el Cinturón (Mintaka, Alnilam y Alnitak). ¡Búscalo en el cielo en las noches de diciembre!"
+    },
+    "stars": {
+      "Betelgeuse": "Una estrella gigante de color rojizo, en el hombro de Orión.",
+      "Rigel": "Una estrella azul-blanca muy brillante, en el pie de Orión.",
+      "Mintaka": "Una de las tres estrellas del Cinturón de Orión.",
+      "Alnilam": "La estrella del centro del Cinturón de Orión.",
+      "Alnitak": "Una de las tres estrellas del Cinturón de Orión.",
+      "Alcíone": "La más brillante de las Pléyades."
+    },
+    "defaults": {
+      "orion": "Una estrella de la constelación de Orión.",
+      "pleiades": "Una estrella de las Pléyades."
+    },
+    "question": "¿Qué sientes al pensar que el Señor hizo todas estas estrellas y también te conoce a ti?"
+  },
+  "articulo": {
+    "icon": "📜",
+    "t": "El cuarto Artículo de Fe",
+    "ref": "Artículos de Fe 1:4",
+    "text": "Creemos que los primeros principios y ordenanzas del Evangelio son: primero, Fe en el Señor Jesucristo; segundo, Arrepentimiento; tercero, Bautismo por inmersión para la remisión de los pecados; cuarto, Imposición de manos para comunicar el don del Espíritu Santo.",
+    "pasos": [
+      [
+        "🙏",
+        "Fe en el Señor Jesucristo"
+      ],
+      [
+        "💛",
+        "Arrepentimiento"
+      ],
+      [
+        "💧",
+        "Bautismo por inmersión"
+      ],
+      [
+        "🕊️",
+        "Imposición de manos para comunicar el don del Espíritu Santo"
+      ]
+    ],
+    "tip": "Toca cada dibujo cuando lo escuches en el Artículo de Fe."
+  },
+  "christ": {
+    "verse": "…buscad al que hizo a las Pléyades y el Orión, y las tinieblas vuelve en mañana y hace oscurecer el día como noche; el que llama a las aguas del mar y las derrama sobre la faz de la tierra: Jehová es su nombre;",
+    "ref": "Amós 5:8",
+    "hint": "👆 Toca el texto para ver el cielo",
+    "show": "📜 Mostrar el texto"
+  },
+  "himno": {
+    "t": "Música de la clase",
+    "hint": "🎶 La música suena durante toda la clase, en bajito. Sube o baja el volumen aquí o con el botón 🎵 de arriba.",
+    "missing": "No se encontró la música. Verifica que himno.mp3 esté en la carpeta."
+  },
+  "templo": {
+    "intro": "Hoy leímos de tres profetas… ¿y qué tiene que ver el templo con ellos? ¡Mucho! Es el lugar donde se juntan todas las ideas de la clase.",
+    "cap1": "Un templo en construcción: se levanta con esfuerzo y cuidado",
+    "cap2": "Poco a poco se termina la Casa del Señor",
+    "items": [
+      {
+        "icon": "🔍",
+        "t": "Amós: buscar al Señor",
+        "ref": "Amós 5:4, 8",
+        "verse": "«Buscadme y viviréis».",
+        "text": "Amós invitó a buscar a Jehová, el que hizo las Pléyades y el Orión. El templo es la Casa del Señor: allí lo buscamos con reverencia. En cada templo está escrito «Santidad al Señor» (Apéndice B)."
+      },
+      {
+        "icon": "🌟",
+        "t": "Abdías: salvadores en el monte Sion",
+        "ref": "Abdías 1:21",
+        "verse": "«Y subirán salvadores al monte Sion».",
+        "text": "El presidente Hinckley explicó que somos salvadores en el monte Sion cuando hacemos en el templo las ordenanzas por los que ya murieron (Ven, sígueme). Es hacer, como Jesús, algo que otros no pueden hacer por sí mismos (Apéndice B)."
+      },
+      {
+        "icon": "🐟",
+        "t": "Jonás: una oración que llega al templo",
+        "ref": "Jonás 2:7",
+        "verse": "«…mi oración llegó hasta ti, hasta tu santo templo».",
+        "text": "Jonás estaba muy lejos, dentro del pez, y aun así se acordó de Jehová y Él lo escuchó. El templo nos recuerda que el Señor no se da por vencido: siempre hay otra oportunidad para volver (Ven, sígueme)."
+      },
+      {
+        "icon": "🛤️",
+        "t": "La senda de los convenios",
+        "ref": "2 Nefi 31:17–20",
+        "verse": "El bautismo es la puerta; la senda sigue.",
+        "text": "Después del bautismo hay más convenios, entre ellos los del templo. El presidente Nelson la llama «la senda de los convenios» de regreso a casa (Apéndice B)."
+      },
+      {
+        "icon": "🌳",
+        "t": "Nuestra familia, unida",
+        "ref": "Doctrina y Convenios 128:18",
+        "verse": "«Sin ellos nosotros no podemos perfeccionarnos, ni ellos pueden perfeccionarse sin nosotros».",
+        "text": "En el templo podemos ser bautizados por nuestros antepasados y ser sellados a nuestra familia. Por eso el árbol de tu familia importa tanto (Apéndice B)."
+      }
+    ],
+    "resumen": "Dios nos busca como buscó a Nínive → nosotros lo buscamos a Él → hacemos convenios → el templo nos une a Él y a nuestra familia.",
+    "pregunta": "👉 Piensa: ¿a quién te gustaría ayudar algún día a llegar al templo?"
+  },
+  "temploAp": {
+    "t": "📘 Apéndice B: un ejemplo de cada tema",
+    "items": [
+      {
+        "icon": "🌱",
+        "tema": "Fe y arrepentimiento: crecer como un árbol",
+        "visual": "🌱 → 🌿 → 🌳",
+        "ejemplo": "Una semilla necesita agua, tierra y sol para crecer. Nosotros crecemos cerca de Dios cuando tenemos fe en Jesucristo y nos arrepentimos cada día. ¿Qué cosas nos ayudan a crecer?",
+        "ref": "Apéndice B · 2 Nefi 31 · Artículo de Fe 1:4"
+      },
+      {
+        "icon": "💧",
+        "tema": "El bautismo: Jesús nos dio el ejemplo",
+        "visual": "🏞️ 💧 🕊️",
+        "ejemplo": "Jesús fue bautizado aunque no tenía pecados, para ser nuestro ejemplo. Hagamos dos listas: «Mis promesas a Dios» y «Las promesas que Dios me hace». ¿Cuáles encuentras?",
+        "ref": "Apéndice B · Mateo 3:13–17 · Mosíah 18:10, 13 · D. y C. 20:37"
+      },
+      {
+        "icon": "🕊️",
+        "tema": "La confirmación: el don del Espíritu Santo",
+        "visual": "💌 ✉️ 📞 → 💭 ❤️",
+        "ejemplo": "A un amigo lejano le hablamos con una carta o por teléfono. El Espíritu Santo nos habla a la mente y al corazón. Al ser confirmados somos miembros de la Iglesia y podemos tener Su compañía. ¿Cuándo has sentido Su susurro?",
+        "ref": "Apéndice B · D. y C. 20:77; 6:22–23"
+      },
+      {
+        "icon": "🍞",
+        "tema": "La Santa Cena: recordar siempre a Jesús",
+        "visual": "🍞 💧 → «Prometo…»",
+        "ejemplo": "Hay cosas que siempre recordamos hacer, como amarrarnos los zapatos o lavarnos las manos. En la Santa Cena prometemos recordar siempre a Jesús, tomar Su nombre y guardar Sus mandamientos. Completa: «Prometo…».",
+        "ref": "Apéndice B · Moroni 4:3 · D. y C. 20:77, 79"
+      },
+      {
+        "icon": "🔑",
+        "tema": "El sacerdocio y sus llaves",
+        "visual": "🔑 → 🚪 ✨",
+        "ejemplo": "Un auto o una puerta no se abren sin la llave. Las llaves del sacerdocio son la autoridad para dirigir la obra del Señor. Por el poder del sacerdocio recibimos ordenanzas: bautismo, confirmación y Santa Cena.",
+        "ref": "Apéndice B · D. y C. 65:2 · 3 Nefi 11 · Moroni 2; 4–5"
+      },
+      {
+        "icon": "🏠",
+        "tema": "El templo es la Casa del Señor",
+        "visual": "🏛️ ✨ «Santidad al Señor: La Casa del Señor»",
+        "ejemplo": "Mira la lámina del templo y piensa: ¿qué lo hace tan especial? En cada templo está escrita esta frase. ¿Por qué se le llama la Casa del Señor?",
+        "ref": "Apéndice B · D. y C. 97:15–17"
+      },
+      {
+        "icon": "🤝",
+        "tema": "En el templo hacemos convenios con Dios",
+        "visual": "🚪 → 🛤️ → 🏛️",
+        "ejemplo": "Dibujamos una puerta que lleva a una senda. El bautismo es la puerta; después seguimos caminando y hacemos más convenios, entre ellos los del templo. ¿Por qué ayuda tener una senda por la cual caminar?",
+        "ref": "Apéndice B · 2 Nefi 31:17–20"
+      },
+      {
+        "icon": "🌳",
+        "tema": "En el templo nos bautizamos por nuestros antepasados",
+        "visual": "🌱 Antepasados · 🧒 Tú · 🍃 Descendientes",
+        "ejemplo": "Piensa en algo que alguien hizo por ti y que tú no podías hacer solo. En el templo hacemos eso por quienes ya murieron, como Jesús lo hizo por nosotros. Nuestro árbol: raíces, tronco y ramas.",
+        "ref": "Apéndice B · D. y C. 128:18"
+      }
+    ]
+  },
+  "video": {
+    "t": "Video de la clase",
+    "hint": "🎬 Veamos juntos el video: Jesús tiene poder para perdonar y sanar.",
+    "youtube": "",
+    "file": "Jesús perdona pecados y sana a un paralítico.mp4",
+    "ref": "Jesús perdona pecados y sana a un paralítico",
+    "empty": "El video se agregará aquí. Falta el enlace de YouTube (o el archivo) en content.json → video."
+  }
+}

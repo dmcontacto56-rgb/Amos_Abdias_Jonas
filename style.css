@@ -1,0 +1,379 @@
+/* style.css — Valientes: Amós, Abdías y Jonás «Buscad a Jehová y vivid» */
+:root{--v:1;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+--b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
+--gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{font:18px/1.5 var(--f-body);color:var(--ink);overflow:hidden;
+background:radial-gradient(circle at 15% 10%,#cfe9ff,transparent 45%),radial-gradient(circle at 90% 20%,#f0d8ff,transparent 45%),radial-gradient(circle at 50% 100%,#ffe2c6,transparent 50%),#f3f8ff;
+padding-top:env(safe-area-inset-top,0)}
+body.has-blob,body.has-blob *{cursor:none}
+body.has-blob video,body.has-blob iframe,body.has-blob input,body.has-blob textarea,body.blob-off,body.blob-off *{cursor:auto}
+.c1{color:var(--b1)}.c2{color:#0b8fc2}.c3{color:#b04fe0}.c4{color:#6f62d6}.c5{color:#e2721b}
+h1,h2,h3{font-family:var(--f-title);margin:.2em 0;line-height:1.1}
+.t{font-weight:700;text-shadow:0 3px 0 rgba(255,255,255,.9),0 6px 14px rgba(8,135,245,.18)}
+h2.t{font-size:clamp(1.4rem,4.2vw,2.4rem)}
+.t span{display:inline-block;transition:transform .25s}.t span:hover{transform:translateY(-6px) rotate(-3deg) scale(1.08)}
+.note{font-family:var(--f-note);font-size:1.35rem;color:#6f62d6}
+
+/* ---- barra superior, botones y navegación (igual que las clases anteriores) ---- */
+.top{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;height:56px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#fffffff0;border-bottom:2px solid var(--bd);z-index:20}
+.brand{flex:1;font-family:var(--f-title);font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font:700 1.3rem var(--f-title);font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:10px;background:#eef5ff}.timer.late{color:var(--no)}
+.bar{position:fixed;top:calc(56px + env(safe-area-inset-top,0));left:0;height:6px;width:0;background:linear-gradient(90deg,var(--b1),var(--b2),var(--p),var(--fire));transition:width .6s cubic-bezier(.3,1.6,.5,1);z-index:20;border-radius:0 6px 6px 0}
+button{font:800 1rem var(--f-body);border:0;border-radius:14px;padding:10px 14px;min-height:44px;color:#fff;background:linear-gradient(135deg,var(--b1),var(--l));cursor:pointer;box-shadow:0 4px 0 #0a63b3;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-2px) scale(1.03)}button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a63b3}
+button.ghost,.pair button{background:#fff;color:var(--ink);border:2px solid var(--bd);box-shadow:0 3px 0 var(--bd)}
+button.big{font-size:1.3rem;padding:14px 26px;background:linear-gradient(135deg,var(--p),var(--b1));box-shadow:0 5px 0 #7a3aa8}
+#stage{position:absolute;top:calc(62px + env(safe-area-inset-top,0));bottom:calc(70px + env(safe-area-inset-bottom,0));left:0;right:0;overflow-y:auto;overflow-x:hidden}
+section{display:none;max-width:1000px;margin:0 auto;padding:16px}
+section.on{display:block;animation:slide .55s cubic-bezier(.2,1.3,.4,1)}
+@keyframes slide{from{opacity:0;transform:translateX(60px) scale(.96)}to{opacity:1;transform:none}}
+.head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.head .rs,.rs{flex:none;font-size:.85rem;padding:6px 10px;min-height:38px;background:#fff;color:var(--ink);border:2px solid var(--bd);box-shadow:none}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 20px rgba(8,135,245,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rev{display:none}.rev.on{display:block;animation:slide .4s}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:calc(70px + env(safe-area-inset-bottom,0));padding:8px 10px env(safe-area-inset-bottom,0);display:flex;align-items:center;gap:8px;background:#fffffff0;border-top:2px solid var(--bd);z-index:20}
+.dots{flex:1;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.dots i{width:13px;height:13px;border-radius:50%;background:var(--bd);cursor:pointer;transition:transform .3s,background .3s}.dots i.on{background:var(--p);transform:scale(1.5)}
+.label{font-size:.8rem;color:#5b6dad;max-width:140px;text-align:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.blob-cursor{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;transition:opacity .2s}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-10px) rotate(-1deg)}40%{transform:translateX(10px) rotate(1deg)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.nudge{animation:wig .8s ease-in-out 4}
+@keyframes wig{0%,100%{transform:none}25%{transform:rotate(-3deg) scale(1.05)}75%{transform:rotate(3deg) scale(1.05)}}
+@keyframes pop{30%{transform:scale(1.15) rotate(-3deg)}60%{transform:scale(.95) rotate(2deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.tone0{--c1:#0887F5;--c2:#24B5EF;background:linear-gradient(135deg,#e6f2ff,#cfe5ff);border-color:#7CB8F0}
+.tone1{--c1:#a850d6;--c2:#C97BF0;background:linear-gradient(135deg,#f8eaff,#ecd5ff);border-color:#C97BF0}
+.tone2{--c1:#6f62d6;--c2:#9589EB;background:linear-gradient(135deg,#eeebff,#dcd7ff);border-color:#9589EB}
+.tone3{--c1:#1aa3d8;--c2:#7CB8F0;background:linear-gradient(135deg,#e2f7ff,#c6edfd);border-color:#24B5EF}
+.tone4{--c1:#e2721b;--c2:#f5b301;background:linear-gradient(135deg,#fff1e2,#ffe3c2);border-color:#f3a85a}
+
+/* ---- 1. Portada: DANIEL y su significado con blur ---- */
+#s-cover{text-align:center}
+.coverImg{display:block;max-width:100%;max-height:36vh;width:auto;height:auto;margin:0 auto;border-radius:22px;box-shadow:0 12px 30px rgba(8,135,245,.25)}
+.cap{font-size:.8rem;color:#5b6dad;margin:4px 0 0}
+.nameBig{display:block;margin:6px auto 0;font:700 clamp(3rem,min(15vw,15vh),9rem)/1 var(--f-title);letter-spacing:.06em;cursor:pointer;background:none;box-shadow:none;padding:0;color:inherit;min-height:0}
+.nameBig:hover{transform:none}.nameBig:active{transform:scale(.97);box-shadow:none}
+.nameBig .ltr{display:inline-block;text-shadow:0 5px 0 #fff,0 10px 22px rgba(8,135,245,.3);opacity:0;transform:translateY(60px) rotate(-8deg);transition:opacity .5s,transform .7s cubic-bezier(.2,1.6,.4,1)}
+.nameBig .ltr.in{opacity:1;transform:none}
+.nameBig .ltr:hover{transform:translateY(-10px) rotate(-6deg) scale(1.1)}
+.meaning{display:inline-block;margin:6px auto 2px;padding:10px 22px;border-radius:20px;background:#ffffffc8;border:2px dashed var(--b3);cursor:pointer}
+.meaning .blurtxt{display:block;font:700 clamp(1.4rem,4vw,2.3rem)/1.2 var(--f-title);color:#b04fe0;filter:blur(14px);transition:filter .8s;user-select:none}
+.meaning small{display:block;font-size:.95rem;color:#5b6dad;filter:blur(10px);transition:filter .8s}
+.meaning.unblur .blurtxt,.meaning.unblur small{filter:none;user-select:auto}
+.meaning.unblur{border-style:solid;border-color:var(--p)}
+.tapHint{font-family:var(--f-note);font-size:1.15rem;color:#6f62d6;margin:0}
+.verseCover{font-family:var(--f-note);font-size:clamp(1.2rem,3.2vw,1.8rem);color:#6f62d6;margin:6px auto;max-width:780px}
+.verseCover small{display:block;font-size:1rem;color:#a850d6}
+
+/* ---- 3. Misión de lectura: corazón de neón sobre el Salvador ---- */
+#s-cards{max-width:none;position:relative;overflow:hidden;color:#fff}
+#s-cards.on{display:flex}
+#s-cards>*:not(.mbg){position:relative;z-index:1}
+.mbg{position:absolute!important;inset:0;z-index:0;overflow:hidden;border-radius:24px}
+.mbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(8,10,40,.55) 100%)}
+.mhead{max-width:1000px;margin:0 auto;width:100%}
+.neon{color:#fff;text-shadow:0 0 6px #ff9be6,0 0 16px var(--neon),0 0 32px #b56ae0}
+.mhead{align-items:center;flex-wrap:wrap}
+.mcount{margin:0;flex:1;text-align:center;font-weight:800;min-width:240px}
+@media (max-width:900px){.mhead .mcount{order:3;flex-basis:100%}}
+#cardsCount{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(20,16,48,.55);border:2px solid rgba(255,106,213,.55);box-shadow:0 0 12px rgba(255,106,213,.35)}
+.mhint{font-family:var(--f-note);font-size:1.2rem;color:#ffd7f3;margin-left:6px;white-space:nowrap}
+.orbitWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#orbit{max-width:100%;flex:none;width:var(--ow,300px)!important}
+.saviorIn{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;pointer-events:none;filter:drop-shadow(0 0 26px rgba(150,190,255,.55)) drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+/* Línea del corazón con luz de neón */
+#s-cards .orbit-path-svg{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--neon)) drop-shadow(0 0 16px var(--neon)) drop-shadow(0 0 30px #b56ae0);animation:neon 3.2s ease-in-out infinite}
+@keyframes neon{0%,100%{opacity:1}45%{opacity:.82}48%{opacity:.55}50%{opacity:.95}53%{opacity:.7}56%{opacity:1}}
+#s-cards .orbit-item:not(.done) .orbit-item-inner{box-shadow:0 0 0 2px rgba(255,255,255,.35),0 0 18px rgba(255,106,213,.45),0 10px 24px rgba(0,0,0,.4)}
+.finish{position:absolute!important;left:50%;bottom:14px;transform:translateX(-50%);z-index:3!important;font-size:1.15rem;padding:12px 22px;
+  background:linear-gradient(135deg,#ff4fb8,#9a46c9);box-shadow:0 0 0 3px #fff,0 0 26px var(--neon),0 5px 0 #6e3399;animation:pulseBtn 1.6s ease-in-out infinite}
+.finish:hover{transform:translateX(-50%) scale(1.05)}
+@keyframes pulseBtn{50%{box-shadow:0 0 0 3px #fff,0 0 44px var(--neon),0 5px 0 #6e3399}}
+/* Tarjeta abierta: misma lectura con blur */
+.mview{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(12,10,32,.55);opacity:0;transition:opacity .3s}
+.mview.on{opacity:1}
+.mcard{position:relative;width:min(640px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:clamp(16px,3vw,26px);border-radius:24px;display:flex;flex-direction:column;gap:10px;color:#fff;cursor:pointer;
+  background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 0 0 2px rgba(255,255,255,.4),0 0 40px rgba(255,106,213,.35),0 24px 60px rgba(0,0,0,.45);transform-origin:center}
+.mcard.k0{--c1:#0a63c0;--c2:#6a43c8}.mcard.k1{--c1:#8a36ba;--c2:#c8641a}.mcard.k2{--c1:#1183b2;--c2:#4f44bf}.mcard.k3{--c1:#c04479;--c2:#7a36ba}.mcard.k4{--c1:#c8641a;--c2:#ad2f7f}
+.mcard .ref{font:700 clamp(1.3rem,3.6vw,1.9rem) var(--f-title);margin:0;display:flex;align-items:center;gap:8px}
+.mcard .ins{margin:0;border-radius:14px;padding:8px 12px;background:#cdd5e0;color:var(--ink);font-weight:800}
+.mcard mark{background:linear-gradient(transparent 55%,#f5d94a 55%);color:var(--ink);padding:0 3px;border-radius:3px}
+.mcard .hid{border-radius:14px;padding:8px 12px;background:#cdd5e0;color:var(--ink);font-weight:800;cursor:pointer;position:relative}
+.mcard .hid .txt{filter:blur(8px);transition:filter .7s;display:block}
+.mcard .hid::after{content:'👆 Toca para ver';position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 .85rem var(--f-note);color:#5d50c4;background:#d9dee6;padding:2px 8px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mcard .hid.show .txt{filter:none}.mcard .hid.show::after{display:none}
+.mcard .hid.verse{background:rgba(0,0,0,.22);color:#fff;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(1rem,2.3vw,1.2rem);line-height:1.5;padding:10px 12px}
+.mcard .hid.q{background:rgba(28,35,71,.88);color:#fff}
+.mcard .close{margin:4px 0 0;text-align:center;font:1.15rem var(--f-note);opacity:.95}
+.mcard.done::before{content:'✓';position:absolute;top:12px;right:14px;width:30px;height:30px;border-radius:50%;background:#d9dee6;color:var(--ok);font:800 1.1rem/30px var(--f-body);text-align:center}
+@media (max-width:640px){.mcard .hid::after{position:static;display:inline-block;transform:none;margin-top:6px}.mhint{display:block;margin:2px 0 0}}
+
+/* ---- Secciones con imagen de fondo completa antes del scroll ---- */
+section.full{height:100%;flex-direction:column;padding-bottom:8px}
+section.full.on{display:flex}
+.bgscroll,.scroll-stack.bgstack{flex:1;min-height:0;position:relative;border-radius:24px;overflow-x:hidden;overflow-y:auto;
+  background-color:#141a33;background-repeat:no-repeat;background-position:center;background-size:contain;
+  box-shadow:inset 0 0 0 100vmax rgba(10,14,36,0),0 12px 30px rgba(8,135,245,.2);transition:box-shadow .6s}
+.bgscroll.is-scrolled,.scroll-stack.bgstack.is-scrolled{box-shadow:inset 0 0 0 100vmax rgba(10,14,36,.45),0 12px 30px rgba(8,135,245,.2)}
+.intro{height:100%;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px;pointer-events:none}
+.intro .imgcap{background:rgba(10,14,36,.6);color:#fff;font-size:.8rem;padding:3px 10px;border-radius:10px;margin-bottom:8px}
+.scrollHint{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:99px;padding:8px 16px;font:700 1.05rem var(--f-title);box-shadow:0 6px 18px rgba(0,0,0,.3);animation:bob 1.4s ease-in-out infinite;min-height:0}
+@keyframes bob{50%{transform:translateY(8px)}}
+.bgbody{padding:clamp(10px,3vw,24px);display:flex;flex-direction:column;gap:12px}
+.bgbody .card{margin:0;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* ---- 4. Relaciona ideas ---- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair button{width:100%;margin:5px 0;text-align:left}.pair .sel{border-color:var(--p);background:#f6e9ff}
+.pair .done{pointer-events:none;background:#d7f7e5;border-color:var(--ok)}.pair .bad{background:#ffe0e1;border-color:var(--no)}
+.pair .ic{display:inline-block;margin-right:6px;font-size:1.3rem;vertical-align:middle}
+
+/* ---- 5. ¿Qué harías? ---- */
+.opt{text-align:left;border-radius:18px;padding:14px;min-height:80px;color:var(--ink);background:#fff;border:2px solid var(--bd);box-shadow:0 4px 0 rgba(8,135,245,.18);transition:all .35s}
+.opt:hover{border-color:var(--p)}
+.o0{--c1:#0887F5;--c2:#24B5EF;background:linear-gradient(135deg,#d4ecff,#a9dbff);border-color:#0887F5}
+.o1{--c1:#a850d6;--c2:#C97BF0;background:linear-gradient(135deg,#f6e0ff,#e2b4f8);border-color:#a850d6}
+.o2{--c1:#e2721b;--c2:#f5b301;background:linear-gradient(135deg,#ffe8d1,#ffd29c);border-color:#e2721b}
+.opt.sel{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:#fff;box-shadow:0 0 0 4px var(--c1),0 12px 26px rgba(8,135,245,.3);transform:translateY(-4px) scale(1.03)}
+.reflect{margin:10px 0 0}
+.sit{font-size:1.1rem}
+.heart textarea{width:100%;padding:10px;border:2px solid var(--bd);border-radius:12px;font:inherit;margin:8px 0}
+.bigheart{font-family:var(--f-note);font-size:1.6rem;color:#a850d6;margin:6px 0}
+
+/* ---- 6. Misión de la semana: ¡duerme a los leones! ---- */
+.lions{display:flex;justify-content:center;gap:6px;font-size:clamp(1.8rem,6vw,2.6rem);margin:0}
+.lions span{transition:transform .4s}.lions span.zz{animation:pop .6s}
+.weekGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button.week{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;color:var(--ink);background:rgba(255,255,255,.95);border:3px solid var(--bd);box-shadow:0 5px 0 rgba(8,135,245,.2);border-radius:20px;padding:14px;min-height:130px;transition:all .4s;position:relative}
+button.week .ico{font-size:2.2rem;line-height:1}
+button.week b{font-family:var(--f-title);font-size:1.2rem}
+button.week small{font-family:var(--f-note);font-size:1.05rem;color:#6f62d6}
+button.week .lion{position:absolute;top:10px;right:12px;font-size:1.6rem;filter:grayscale(.2)}
+button.week.lit{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:#fff;box-shadow:0 0 0 3px var(--c1),0 0 26px var(--c2);transform:scale(1.02)}
+button.week.lit small{color:#fff}
+button.week.pick{animation:pickGlow .9s ease-in-out 3;border-color:#ffd23f}
+@keyframes pickGlow{50%{box-shadow:0 0 0 6px #ffd23f,0 0 40px #ffd23f;transform:scale(1.05) rotate(-1deg)}}
+button.week.flash{outline:4px solid #ffd23f;outline-offset:2px}
+.dice{background:linear-gradient(135deg,#ffb300,#ff6a3d);box-shadow:0 5px 0 #b3471f;font-size:1.15rem}
+.weekTop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.myMission{font-family:var(--f-note);font-size:1.4rem;color:#b04fe0;min-height:1.6em;margin:0}
+
+.logo{display:block;margin:6px auto;width:clamp(90px,18vw,150px);height:auto;animation:float 3s ease-in-out infinite}
+
+@media (max-width:640px){.label{display:none}.two{grid-template-columns:1fr}.brand{font-size:1rem}.bottom button{padding:8px 10px}.top button{padding:8px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.calm *{animation:none!important;transition:none!important}
+
+/* ---- Portada: nombres y cinta ---- */
+.ribbon{display:inline-block;margin:8px 0 0;padding:6px 18px;border-radius:99px;background:linear-gradient(135deg,var(--p),var(--b1));color:#fff;font:700 1.05rem var(--f-title);box-shadow:0 4px 0 #7a3aa8}
+.nameBig{font-size:clamp(2.2rem,min(9vw,11vh),6rem);letter-spacing:.03em}
+.nameBig .sep{display:inline-block;margin:0 .25em;color:#e2721b;opacity:0;transition:opacity .5s}
+.nameBig.on .sep{opacity:1}
+.nameBig .w{display:inline-block;white-space:nowrap}
+.coverImg[hidden]{display:none}
+.coverGrad{height:18vh;border-radius:22px;background:linear-gradient(135deg,#7CB8F0,#C97BF0 55%,#ffb36b);box-shadow:0 12px 30px rgba(8,135,245,.25);display:flex;align-items:center;justify-content:center;font-size:4rem}
+.meaning .blurtxt b{color:#e2721b}
+
+/* ---- 2. La senda de los convenios (ScrollStack) ---- */
+.sd h3{display:flex;align-items:center;gap:10px;font-size:clamp(1.2rem,3.2vw,1.7rem);margin:0 0 10px;color:#1c2347}
+.sd h3 .ico{font-size:1.8em}
+.sd .step{display:inline-block;background:linear-gradient(135deg,var(--p),var(--b1));color:#fff;font:700 .85rem var(--f-title);border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.sd p{margin:0 0 8px;font-weight:700;line-height:1.45}
+.sd .ref{font-family:var(--f-note);font-size:1.2rem;color:#a850d6}
+.sd .ask{padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#f8eaff,#e6f2ff);border:2px solid var(--p)}
+.sd .qs{display:grid;gap:10px}.sd .qs p{margin:0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#f8eaff,#e6f2ff);border:2px solid var(--p)}
+.sd .qs p b{color:#b04fe0;margin-right:6px}
+.sd .doorbtn{margin-top:6px}
+
+/* ---- 5. Mi árbol familiar ---- */
+.treeBox{display:grid;grid-template-columns:minmax(220px,1fr) 1.2fr;gap:14px;align-items:start}
+.tree{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:24px;background:linear-gradient(#e6f2ff,#fff1e2);border:2px solid var(--bd)}
+.tpart{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);background:#fff;border:3px dashed var(--b3);box-shadow:none;border-radius:20px;width:100%;max-width:280px;padding:10px}
+.tpart .emo{font-size:2.2rem;line-height:1}
+.tpart .lbl{font:700 1.3rem var(--f-title);color:#a850d6;filter:blur(6px);transition:filter .6s}
+.tpart.done{border-style:solid;border-color:var(--ok);background:#e7fbef}
+.tpart.done .lbl{filter:none}
+.tpart.branches{background:#eaf9e3}.tpart.trunk{background:#f5e6d3}.tpart.roots{background:#efe3d0}
+.treeInfo .card{margin:0 0 10px}
+.treeInfo input{width:100%;padding:10px;border:2px solid var(--bd);border-radius:12px;font:inherit;margin-top:6px}
+.treeVerse q,.treeVerse p{margin:0}
+@media (max-width:640px){.treeBox{grid-template-columns:1fr}}
+
+/* ---- 6. Misión de la semana: ¡saca a Jonás del pez! ---- */
+.lions{letter-spacing:2px}
+
+/* ---- 6. ¡A colorear! ---- */
+.colorTools{display:flex;flex-direction:column;gap:6px;position:sticky;top:-16px;z-index:3;background:#b3c2d6f2;padding:8px;margin:0 -8px 10px;border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.toolRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media (max-width:640px){.colorTools{position:static}.colorTools .modeBtn{padding:4px 8px;min-height:36px;font-size:.88rem}.swatch{width:32px;height:32px}}
+.toolRow[hidden]{display:none}
+.lbl{font-weight:800;font-size:.9rem;color:#4b5b94}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatch{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:3px solid #d9dee6;box-shadow:0 0 0 2px #a9b8d2}
+.swatch:hover{transform:scale(1.12)}
+.swatch.on{box-shadow:0 0 0 3px #1c2347,0 0 0 6px #f5c518;transform:scale(1.15)}
+.modeBtn{background:var(--card);color:var(--ink);border:2px solid var(--bd);box-shadow:none;padding:6px 12px;min-height:40px}
+.modeBtn.sm{padding:4px 10px;min-height:34px;font-size:.9rem}
+.modeBtn.on{background:linear-gradient(135deg,var(--b1),var(--p));color:#fff;border-color:#d9dee6}
+.picker{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;cursor:pointer;background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red);box-shadow:0 0 0 2px #a9b8d2}
+.picker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.picker span{font-size:1.1rem;pointer-events:none;filter:drop-shadow(0 1px 1px #fff)}
+.picker.on{box-shadow:0 0 0 3px #1c2347,0 0 0 6px #f5c518}
+.sheetWrap{position:relative;max-width:760px;margin:0 auto;background:#cfcfcb;border-radius:18px;border:3px solid var(--bd);overflow:hidden;touch-action:none}
+.sheetWrap canvas{filter:brightness(.82)}
+.sheetWrap #paint{position:relative;display:block;width:100%;height:auto;cursor:crosshair}
+.sheetWrap #drawLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sheetWrap.draw #drawLayer{pointer-events:auto;cursor:crosshair}
+.loading{padding:40px;text-align:center;font-family:var(--f-title);color:#5d50c4;margin:0}
+/* ---- Cielo estrellado (todas las secciones) ---- */
+:root{--sky:#070b24}
+body{color:#eaf0ff;background:radial-gradient(ellipse at 12% 0%,#25358a,transparent 55%),radial-gradient(ellipse at 95% 95%,#4b2579,transparent 50%),var(--sky)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#stage{z-index:1}
+#stage .c1{color:#6fc0ff}#stage .c2{color:#5fe0ff}#stage .c3{color:#e0a8ff}#stage .c4{color:#b8b0ff}#stage .c5{color:#ffb25e}
+#stage .t{text-shadow:0 0 18px rgba(120,160,255,.55),0 3px 0 rgba(0,0,10,.35)}
+#stage .note,#stage .tapHint,#stage .progress{color:#cfc8ff}
+#stage .card .note,#stage .card.note,#stage .card .tapHint{color:#6f62d6}
+#stage .verseCover{color:#e6dcff}#stage .verseCover small{color:#ffb25e}
+#stage .cap{color:#b9c6f5}
+.nameBig .ltr{text-shadow:0 0 24px rgba(130,170,255,.65),0 4px 0 rgba(0,0,10,.35)}
+.coverImg{box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.card{color:var(--ink)}
+.top,.bottom{color:var(--ink)}
+.top{background:#f4f7ffee}.bottom{background:#f4f7ffee}
+.bgscroll,.scroll-stack.bgstack{box-shadow:inset 0 0 0 100vmax rgba(10,14,36,0),0 12px 30px rgba(0,0,0,.45)}
+.head .rs,.rs{background:#ffffffee}
+
+/* ---- 1b. El cielo de Amós ---- */
+.skyVerse{font-family:var(--f-note);font-size:clamp(1rem,2.2vw,1.35rem);line-height:1.25;color:#e6dcff;margin:2px 0;text-align:center}
+.skyVerse small{display:block;font-size:.9rem;color:#ffb25e}
+.skyTools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0}
+.skyBox{flex:1;min-height:230px;position:relative;border-radius:22px;overflow:hidden;border:2px solid #5a6fd0;background:radial-gradient(ellipse at 50% 100%,#1a2766,#050823 70%);box-shadow:0 12px 34px rgba(0,0,0,.5),inset 0 0 60px rgba(70,110,255,.15)}
+.skyBox canvas{display:block;width:100%;height:100%;cursor:pointer}
+.skyInfo{margin:8px 0 0;padding:10px 14px;max-height:30vh;overflow:auto}
+.skyInfo p{margin:0 0 6px}
+
+@media print{
+  body{overflow:visible;background:#fff}
+  #sky{display:none!important}
+  .top,.bar,.bottom,#fx,.blob-cursor,section:not(#s-color),#s-color>*:not(.sheetCard),.sheetCard>*:not(.sheetWrap){display:none!important}
+  #stage{position:static;overflow:visible}
+  section#s-color{display:block!important;padding:0}
+  .sheetCard{border:0;box-shadow:none;padding:0;background:none}
+  .sheetWrap{border:0;max-width:none}.sheetWrap canvas{filter:none}
+}
+
+.song{margin:6px 0 0;padding:8px 12px;border-radius:14px;background:linear-gradient(135deg,#fff1e2,#ffe3c2);border:2px solid #f3a85a;font-weight:800}
+.sd .song{margin-top:8px}
+#btnMusic.on{background:linear-gradient(135deg,var(--p),var(--b1));color:#fff;border-color:#fff}
+
+.artGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0}
+.artBtn{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ink);background:#fff;border:3px dashed var(--b3);box-shadow:none;border-radius:16px;padding:8px}
+.artBtn span{font-size:2rem;line-height:1}.artBtn b{font-size:.85rem;line-height:1.15}
+.artBtn.on{border-style:solid;border-color:var(--ok);background:#e7fbef}
+.sd .note{font-size:1.15rem;line-height:1.3}
+
+/* ---- Portada: imagen de Jonás + Artículo de Fe ---- */
+.coverRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:center;max-width:960px;margin:0 auto}
+.coverRow .coverImg{max-height:34vh;width:100%;object-fit:cover}
+.coverRow .coverGrad{height:100%;min-height:140px}
+.artCard{margin:0;padding:10px 14px;text-align:left}
+.artTitle{display:block;font:700 1.05rem var(--f-title);color:#3d3bb0}
+.artText{margin:4px 0 6px;font-family:Georgia,'Times New Roman',serif;font-size:.92rem;line-height:1.35}
+.artCard .artGrid{margin:0 0 4px}
+.artCard .artBtn{padding:5px}.artCard .artBtn span{font-size:1.5rem}
+.artTip{display:block;font-family:var(--f-note);font-size:1rem;color:#6f62d6}
+@media (max-width:760px){.coverRow{grid-template-columns:1fr}.coverRow .coverImg{max-height:26vh}}
+.artCard .artGrid{grid-template-columns:repeat(4,1fr);gap:6px}
+.artCard .artBtn b{font-size:.75rem}
+@media (max-width:760px){.artCard .artGrid{grid-template-columns:repeat(2,1fr)}}
+.nameBig{font-size:clamp(2rem,min(8vw,9vh),5rem)}
+.coverRow .coverImg{max-height:28vh}
+
+/* ---- 1. Himno ---- */
+.himnoCard{text-align:center}
+.himnoHint{font-family:var(--f-note);font-size:1.4rem;color:#6f62d6;margin:0 0 8px}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:110px;margin:8px 0}
+.eq i{display:block;width:clamp(14px,4vw,28px);height:18%;border-radius:8px 8px 3px 3px;background:linear-gradient(#ffb25e,#C97BF0 60%,#0887F5);box-shadow:0 0 14px rgba(150,120,255,.5);transition:height .3s}
+.eq.on i{animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2n){animation-duration:.8s}.eq i:nth-child(3n){animation-duration:1.3s}.eq i:nth-child(4n){animation-delay:.2s}.eq i:nth-child(5n){animation-delay:.45s}
+@keyframes eq{0%,100%{height:18%}50%{height:96%}}
+.himnoCtl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.himnoCtl input[type=range]{flex:1;min-width:160px;max-width:460px;accent-color:#a850d6}
+.himnoTime{font:700 1rem var(--f-title);color:#5b6dad;min-width:6.5em}
+
+/* ---- 2b. Cristo y las estrellas ---- */
+.christStage{flex:1;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:24px}
+.christImg{position:relative;height:100%;max-height:100%;width:auto;max-width:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 30px rgba(150,190,255,.55)) drop-shadow(0 10px 24px rgba(0,0,0,.5));transition:transform .8s}
+.christStage.clear .christImg{transform:scale(1.04)}
+.christText{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,92%);display:flex;flex-direction:column;gap:6px;text-align:center;color:#fff;
+  background:rgba(8,10,40,.72);border:2px solid rgba(160,190,255,.55);box-shadow:0 0 36px rgba(110,140,255,.4);border-radius:22px;padding:clamp(14px,3vw,26px);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:opacity .9s,transform .9s,visibility .9s;max-height:92%;overflow:auto}
+.christText:hover{transform:translate(-50%,-50%) scale(1.01)}
+.christText q{font:clamp(1.05rem,2.6vw,1.6rem)/1.4 Georgia,'Times New Roman',serif;quotes:none}
+.christText b{font:700 1.25rem var(--f-title);color:#ffb25e}
+.christText small{font:1.15rem var(--f-note);color:#cfc8ff}
+.christText.gone{opacity:0;visibility:hidden;transform:translate(-50%,-60%) scale(.96);pointer-events:none}
+.christShow{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2}
+.christShow:hover{transform:translateX(-50%) scale(1.05)}
+.christShow[hidden]{display:none}
+
+/* ---- Templo sin fondo: las estrellas se ven detrás ---- */
+.bgscroll.sky-through,.scroll-stack.bgstack.sky-through{background-color:transparent;background-position:center bottom;background-size:auto 92%}
+@media (max-width:640px){.bgscroll.sky-through,.scroll-stack.bgstack.sky-through{background-size:100% auto}}
+
+/* ---- El templo y la lectura ---- */
+.temploPics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.temploPics figure{margin:0;background:rgba(255,255,255,.93);border-radius:18px;overflow:hidden;border:2px solid var(--line,#cfe0fb);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.temploPics img{display:block;width:100%;height:clamp(130px,26vw,260px);object-fit:cover}
+.temploPics figcaption{padding:6px 10px;font:700 .95rem var(--f-title);color:var(--ink);text-align:center}
+.temploGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.temploItem h3{margin:0 0 4px;font:700 1.15rem var(--f-title)}
+.temploItem .ic{font-size:1.5rem}
+.temploItem .tv{margin:0 0 6px;font-weight:800;color:#5a49c9}
+.temploItem .tv small{font-weight:700;color:#e2721b}
+.temploItem p:last-child{margin:0}
+@media (max-width:640px){.temploPics{grid-template-columns:1fr}}
+
+/* ---- Música de la clase: menú de volumen independiente ---- */
+.musicBox{position:relative;display:inline-flex}
+.musicBox[hidden]{display:none}
+#btnMusic.on{box-shadow:0 0 0 3px #c9a6ff,0 0 14px rgba(168,80,214,.6)}
+#btnMusic[data-low="1"]{opacity:.6}
+.musicPop{position:absolute;right:0;top:calc(100% + 10px);z-index:60;width:min(300px,86vw);background:#fff;color:var(--ink);border:2px solid var(--bd);border-radius:18px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:8px}
+.musicPop[hidden]{display:none}
+.musicPop b{font:700 1.05rem var(--f-title)}
+.musicPop small{font-size:.8rem;color:#5b6dad}
+.musicRow{display:flex;align-items:center;gap:10px}
+.musicRow input[type=range]{flex:1;min-width:0;accent-color:#a850d6}
+.musicRow output,.himnoVol output{font:700 .95rem var(--f-title);min-width:3.2em;text-align:right}
+.himnoVol{display:inline-flex;align-items:center;gap:8px;font-size:1.2rem}
+.himnoVol input{width:130px;accent-color:#a850d6}
+@media (max-width:640px){.musicPop{position:fixed;right:8px;left:8px;top:62px;width:auto}}
+
+/* ---- Misión de lectura: se lee en pantalla, 2 preguntas ---- */
+.mcard .verseRead{background:rgba(0,0,0,.22);color:#fff;border-radius:14px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.55;padding:12px 14px}
+.mcard .verseRead mark{background:linear-gradient(transparent 55%,rgba(245,217,74,.75) 55%);color:#fff}
+
+/* ---- Aviso de los 35 minutos ---- */
+.timeFlash{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(255,178,94,.0);animation:tflash 2.4s ease-in-out 1 both}
+.timeFlash span{background:#fff;color:var(--ink);font:700 clamp(1.3rem,4vw,2.2rem) var(--f-title);padding:10px 24px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;animation:tmsg 2.4s ease-in-out 1 both}
+@keyframes tflash{0%,100%{background:rgba(255,178,94,0)}12%,30%{background:rgba(255,178,94,.55)}21%,40%{background:rgba(255,178,94,0)}}
+@keyframes tmsg{0%{opacity:0}10%,90%{opacity:1}100%{opacity:0}}
+.timeFlash.still{animation:none;background:transparent;align-items:flex-start;padding-top:80px}
+.timeFlash.still span{animation:none;opacity:1}
+#btnMusic{min-width:2.6rem}
+@media (max-width:640px){#musTop{padding-left:.55rem;padding-right:.55rem}}
+section[data-off]{display:none!important}
+
+/* ---- Video y ejemplos del Apéndice B ---- */
+.videoBox{position:relative;width:100%;aspect-ratio:16/9;max-height:62vh;margin:0 auto;border-radius:18px;overflow:hidden;background:#0b0f2b;display:flex;align-items:center;justify-content:center}
+.videoBox iframe,.videoBox video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.videoBox .note{color:#cfc8ff;text-align:center;padding:16px;font-size:1.3rem}
+.apTitle{margin:6px 0 0;font:700 1.25rem var(--f-title);color:#ffd7a6;text-align:center}
+.apVis{font-size:1.25rem;font-weight:800;text-align:center;margin:0 0 6px}
+.videoBox video{object-fit:contain;background:#000}

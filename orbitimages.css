@@ -1,0 +1,143 @@
+.orbit-container {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orbit-container[data-draggable] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.orbit-container[data-dragging],
+.orbit-container[data-dragging] * {
+  cursor: grabbing;
+}
+
+.orbit-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orbit-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.orbit-container[data-intro] .orbit-item {
+  opacity: 0;
+}
+
+.orbit-item[data-clickable] {
+  cursor: pointer;
+}
+
+.orbit-item-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--orbit-radius, 0px);
+  box-shadow: 0 calc(var(--orbit-shadow, 0) * 16px) calc(var(--orbit-shadow, 0) * 36px)
+    rgba(0, 0, 0, calc(var(--orbit-shadow, 0) * 0.45));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.orbit-item:hover .orbit-item-inner,
+.orbit-item:focus-visible .orbit-item-inner {
+  transform: scale(var(--orbit-hover-scale, 1));
+}
+
+.orbit-item:focus-visible {
+  outline: none;
+}
+
+.orbit-item:focus-visible .orbit-item-inner {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.orbit-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.orbit-center-content {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.orbit-center-content > * {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-item-inner {
+    transition: none;
+  }
+}
+
+/* ===================== Ajustes para la clase ===================== */
+/* Recuadros de la Misión de lectura dentro de la órbita */
+.orbit-item-inner:has(.otile) { container-type: size; }
+.otile {
+  font-size: 11.5cqw;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  padding: 8%;
+  box-sizing: border-box;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(145deg, var(--c1, #0a6fd6), var(--c2, #7a4fe0));
+  font-family: var(--f-title, 'Fredoka', sans-serif);
+  transition: filter .5s, opacity .5s;
+}
+.otile .ico { font-size: 2.6em; line-height: 1; }
+.otile b { font-size: 1em; line-height: 1.1; text-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
+.otile.k0 { --c1: #0a6fd6; --c2: #7a4fe0; }
+.otile.k1 { --c1: #9b3fd0; --c2: #e2721b; }
+.otile.k2 { --c1: #1295c9; --c2: #5b4fd6; }
+.otile.k3 { --c1: #d94f87; --c2: #8a3fd0; }
+.otile.k4 { --c1: #e2721b; --c2: #c2368f; }
+/* Recuadro completado: más opaco que los demás, en gris, con palomita */
+.orbit-item.done .otile { filter: grayscale(.85) brightness(.9); opacity: .38; }
+.orbit-item.done .orbit-item-inner { position: relative; }
+.orbit-item.done .orbit-item-inner::after {
+  content: '✓';
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #16a05a;
+  font: 800 1.1em/1 var(--f-body, 'Nunito', sans-serif);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+.orbit-item.open { visibility: hidden; }
