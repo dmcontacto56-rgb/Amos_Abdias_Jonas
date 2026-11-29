@@ -1,5 +1,5 @@
 /* style.css — Valientes: Amós, Abdías y Jonás «Buscad a Jehová y vivid» */
-:root{--v:8;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+:root{--v:9;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
 --b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
 --gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
