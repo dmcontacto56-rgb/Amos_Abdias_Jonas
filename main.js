@@ -1,9 +1,9 @@
-import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=2';
-import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=2';
-import { initCursor } from './cursor.js?v=2';
-import { createOrbitImages } from './orbitimages.js?v=2';
-import { createScrollStack } from './scrollstack.js?v=2';
-import { initSky, createSkyViewer } from './cielo.js?v=2';
+import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=3';
+import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=3';
+import { initCursor } from './cursor.js?v=3';
+import { createOrbitImages } from './orbitimages.js?v=3';
+import { createScrollStack } from './scrollstack.js?v=3';
+import { initSky, createSkyViewer } from './cielo.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -29,7 +29,7 @@ function setBg(el, file, clear) {
 async function boot() {
   try { D = await (await fetch('content.json')).json(); }
   catch (e) { $('#stage').innerHTML = '<p class="card">No se pudo cargar content.json. Abre la página desde GitHub Pages o un servidor local (python servir.py), no con doble clic.</p>'; return; }
-  window.__app = 2;
+  window.__app = 3;
   const M = D.meta;
   setClickSound(U(M.clickSound));
   document.addEventListener('click', click);
@@ -41,8 +41,8 @@ async function boot() {
   const ci = $('#coverImg');
   ci.onerror = () => { const g = h('div', 'coverGrad', '⛵🐟'); ci.replaceWith(g); };
   ci.src = U(M.cover);
-  setBg($('#applyScroll'), M.ninive);
-  setBg($('#weekScroll'), M.templo, true); setBg($('#temploScroll'), M.templo, true);
+  setBg($('#applyScroll'), M.templo, true);
+  setBg($('#weekScroll'), M.playa); setBg($('#temploScroll'), M.templo, true);
   initNav(); initTimer(); initControls(); initNudge(); initBgScroll();
   /* ---- 1. Música de la clase: suena todo el tiempo (en bucle), con su propio volumen, independiente de 🔊 y de los demás sonidos ---- */
   const au = new Audio(); au.loop = true; au.preload = 'auto';
@@ -180,12 +180,8 @@ async function boot() {
   inits['s-templo'] = () => {
     const T = D.templo, body = $('#temploBody'), sc = $('#temploScroll'); sc.scrollTop = 0;
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    body.innerHTML = `<div class="card tone1"><p style="margin:0"><b>${esc(T.intro)}</b></p></div>
-      <div class="temploPics"><figure><img src="${U(M.templo1)}" alt="${esc(T.cap1)}"><figcaption>${esc(T.cap1)}</figcaption></figure><figure><img src="${U(M.templo2)}" alt="${esc(T.cap2)}"><figcaption>${esc(T.cap2)}</figcaption></figure></div>
-      <div class="temploGrid">${T.items.map((it, i) => `<div class="card tone${i % 5} temploItem"><h3><span class="ic">${it.icon}</span> ${esc(it.t)}</h3><p class="tv">${esc(it.verse)} <small>${esc(it.ref)}</small></p><p>${esc(it.text)}</p></div>`).join('')}</div>
-      <h3 class="apTitle">${esc(D.temploAp.t)}</h3><div class="temploGrid">${D.temploAp.items.map((it, i) => `<div class="card tone${(i + 2) % 5} temploItem"><h3><span class="ic">${it.icon}</span> ${esc(it.tema)}</h3><p class="apVis">${esc(it.visual)}</p><p>${esc(it.ejemplo)}</p><p class="tv"><small>${esc(it.ref)}</small></p></div>`).join('')}</div>
-      <div class="card tone4"><p style="margin:0"><b>🧵 El hilo de la clase:</b> ${esc(T.resumen)}</p></div>
-      <p class="note" style="text-align:center;margin:0;color:#e6dcff;font-size:1.5rem">${esc(T.pregunta)}</p>`;
+    body.innerHTML = `<div class="temploPics"><figure><img src="${U(M.templo1)}" alt="${esc(T.cap1)}"><figcaption>${esc(T.cap1)}</figcaption></figure><figure><img src="${U(M.templo2)}" alt="${esc(T.cap2)}"><figcaption>${esc(T.cap2)}</figcaption></figure></div>
+      <div class="temploGrid">${D.temploAp.items.map((it, i) => `<div class="card tone${(i + 2) % 5} temploItem"><h3><span class="ic">${it.icon}</span> ${esc(it.tema)}</h3><p class="apVis">${esc(it.visual)}</p><p>${esc(it.ejemplo)}</p><p class="tv"><small>${esc(it.ref)}</small></p></div>`).join('')}</div>`;
   };
 
   /* ---- 3. Relaciona ideas ---- */

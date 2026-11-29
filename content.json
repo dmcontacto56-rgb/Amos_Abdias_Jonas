@@ -2,7 +2,7 @@
   "meta": {
     "clickSound": "gota-de-agua.mp3",
     "logo": "Nuevo-Simbolo-de-la-Iglesia.webp",
-    "cover": "Jonás en la playa de ninive. por Daniel Leweis.jpg",
+    "cover": "Jonás y la ballena.jpeg",
     "templo": "Templo.png",
     "ninive": "Jonás y la ballena.jpeg",
     "hoja": "a colorear.png",
@@ -10,7 +10,8 @@
     "himno": "himno.mp3",
     "templo1": "Templo 1.webp",
     "templo2": "Templo 2.webp",
-    "videoFile": "Jesús perdona pecados y sana a un paralítico.mp4"
+    "videoFile": "Jesús perdona pecados y sana a un paralítico.mp4",
+    "playa": "Jonás en la playa de ninive. por Daniel Leweis.jpg"
   },
   "pending": [
     "himno"
@@ -443,56 +444,56 @@
         "tema": "Fe y arrepentimiento",
         "visual": "🌱 → 🌿 → 🌳",
         "ejemplo": "Una semilla necesita agua, tierra y sol. Nosotros crecemos con fe y arrepentimiento cada día. ¿Qué nos ayuda a crecer?",
-        "ref": "Apéndice B · 2 Nefi 31 · Artículo de Fe 1:4"
+        "ref": "2 Nefi 31 · Artículo de Fe 1:4"
       },
       {
         "icon": "💧",
         "tema": "El bautismo",
         "visual": "🏞️ 💧 🕊️",
         "ejemplo": "Jesús se bautizó para darnos el ejemplo. Hagamos dos listas: mis promesas a Dios y las que Él me hace.",
-        "ref": "Apéndice B · Mateo 3:13–17 · Mosíah 18:10, 13 · D. y C. 20:37"
+        "ref": "Mateo 3:13–17 · Mosíah 18:10, 13 · D. y C. 20:37"
       },
       {
         "icon": "🕊️",
         "tema": "La confirmación",
         "visual": "💌 ✉️ 📞 → 💭 ❤️",
         "ejemplo": "Al ser confirmados recibimos el don del Espíritu Santo, que nos habla al corazón. ¿Cuándo has sentido Su susurro?",
-        "ref": "Apéndice B · D. y C. 20:77"
+        "ref": "D. y C. 20:77"
       },
       {
         "icon": "🍞",
         "tema": "La Santa Cena",
         "visual": "🍞 💧 → «Prometo…»",
         "ejemplo": "Recordamos siempre a Jesús, tomamos Su nombre y guardamos Sus mandamientos. Completa: «Prometo…».",
-        "ref": "Apéndice B · Moroni 4:3 · D. y C. 20:77, 79"
+        "ref": "Moroni 4:3 · D. y C. 20:77, 79"
       },
       {
         "icon": "🔑",
         "tema": "El sacerdocio y sus llaves",
         "visual": "🔑 → 🚪 ✨",
         "ejemplo": "Sin llave no se abre una puerta. Las llaves del sacerdocio dirigen la obra del Señor y nos dan las ordenanzas.",
-        "ref": "Apéndice B · D. y C. 65:2 · 3 Nefi 11 · Moroni 2; 4–5"
+        "ref": "D. y C. 65:2 · 3 Nefi 11 · Moroni 2; 4–5"
       },
       {
         "icon": "🏠",
         "tema": "El templo es la Casa del Señor",
         "visual": "🏛️ ✨ «Santidad al Señor: La Casa del Señor»",
         "ejemplo": "En cada templo dice «Santidad al Señor». ¿Por qué es la Casa del Señor?",
-        "ref": "Apéndice B · D. y C. 97:15–17"
+        "ref": "D. y C. 97:15–17"
       },
       {
         "icon": "🤝",
         "tema": "En el templo hacemos convenios con Dios",
         "visual": "🚪 → 🛤️ → 🏛️",
         "ejemplo": "El bautismo es la puerta; luego sigue la senda con más convenios, como los del templo.",
-        "ref": "Apéndice B · 2 Nefi 31:17–20"
+        "ref": "2 Nefi 31:17–20"
       },
       {
         "icon": "🌳",
         "tema": "Bautismo por los antepasados",
         "visual": "🌱 Antepasados · 🧒 Tú · 🍃 Descendientes",
         "ejemplo": "Alguien hizo algo por ti que no podías hacer solo. En el templo lo hacemos por nuestros antepasados.",
-        "ref": "Apéndice B · D. y C. 128:18"
+        "ref": "D. y C. 128:18"
       }
     ]
   },

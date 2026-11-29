@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="orbitimages.css?v=2">
-<link rel="stylesheet" href="scrollstack.css?v=2">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="orbitimages.css?v=3">
+<link rel="stylesheet" href="scrollstack.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -36,13 +36,7 @@
 <!-- 0. PORTADA -->
 <section id="s-cover" data-title="Portada" data-time="3 min">
   <div class="coverRow">
-    <img class="coverImg" id="coverImg" alt="Jonás en la playa de Nínive">
-    <div class="card tone2 artCard">
-      <b class="artTitle" id="artTitle"></b>
-      <p class="artText" id="artText"></p>
-      <div class="artGrid" id="artGrid"></div>
-      <small class="artTip" id="artTip"></small>
-    </div>
+    <img class="coverImg" id="coverImg" alt="Jonás y la ballena">
   </div>
   <p class="ribbon">✨ Quinto domingo: la senda de los convenios</p>
   <button class="nameBig" id="nameBig" aria-label="Amós, Abdías, Jonás"></button>
@@ -51,23 +45,20 @@
     <span class="blurtxt">Los tres nos invitan a <b>volver al Señor</b></span>
   </div>
   <p class="tapHint" id="meaningHint">👆 ¿Qué tienen en común los tres? ¡Toca para descubrirlo!</p>
+  <p class="tapHint scrollDown">⬇ Desliza para ver el Artículo de Fe</p>
+  <div class="card tone2 artCard">
+    <b class="artTitle" id="artTitle"></b>
+    <p class="artText" id="artText"></p>
+    <div class="artGrid" id="artGrid"></div>
+    <small class="artTip" id="artTip"></small>
+  </div>
   <p><button id="goBtn" class="big">🎉 ¡Comencemos!</button></p>
 </section>
 
-<!-- 1. HIMNO -->
-<section id="s-himno" data-off data-title="Himno" data-time="3 min">
-  <div class="head"><h2 class="t"><span class="c5">🎶 Himno</span> <span class="c1">de la clase</span></h2><button class="rs">↺ Reiniciar</button></div>
-  <div class="card tone2 himnoCard">
-    <p class="himnoHint" id="himnoHint"></p>
-    <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="himnoCtl">
-      <button class="big" id="himnoPlay" aria-label="Reproducir o pausar el himno">▶ Escuchar</button>
-      <input type="range" id="himnoSeek" min="0" max="1000" value="0" aria-label="Avance del himno">
-      <span class="himnoTime" id="himnoTime">0:00</span>
-      <label class="himnoVol">🔉 <input type="range" id="himnoVol" min="0" max="100" step="1" aria-label="Volumen de la música"><output id="himnoPct">30%</output></label>
-    </div>
-    <p class="note" id="himnoMsg" hidden></p>
-  </div>
+<!-- 2c. VIDEO (después del templo) -->
+<section id="s-video" data-title="Video" data-time="5 min">
+  <div class="head"><h2 class="t"><span class="c5">🎬 Video</span> <span class="c1">de la clase</span></h2><button class="rs">↺ Reiniciar</button></div>
+  <div class="card tone2 videoCard"><p class="note" id="videoHint" style="text-align:center;margin:0 0 8px"></p><div id="videoBox" class="videoBox"></div><p class="cap" id="videoRef" style="text-align:center;margin:6px 0 0"></p></div>
 </section>
 
 <!-- 2. MISIÓN DE LECTURA: corazón (OrbitImages de React Bits) alrededor del Cristo, sobre el cielo estrellado -->
@@ -83,21 +74,6 @@
   <button class="finish" id="finishCards" hidden>🏆 ¡Misión cumplida! Siguiente sección ▶</button>
 </section>
 
-<!-- 2b. EL TEMPLO Y LA LECTURA (fondo: templo sin fondo sobre las estrellas) -->
-<section id="s-templo" class="full" data-title="El templo y la lectura" data-time="5 min">
-  <div class="head"><h2 class="t"><span class="c5">El templo</span> <span class="c1">y nuestra</span> <span class="c3">lectura</span></h2><button class="rs">↺ Arriba</button></div>
-  <div class="bgscroll" id="temploScroll">
-    <div class="intro"><span class="imgcap">¿Qué relación tiene el templo con lo que leímos?</span><button class="scrollHint">⬇ Desliza para descubrirlo</button></div>
-    <div class="bgbody" id="temploBody"></div>
-  </div>
-</section>
-
-<!-- 2c. VIDEO (después del templo) -->
-<section id="s-video" data-title="Video" data-time="5 min">
-  <div class="head"><h2 class="t"><span class="c5">🎬 Video</span> <span class="c1">de la clase</span></h2><button class="rs">↺ Reiniciar</button></div>
-  <div class="card tone2 videoCard"><p class="note" id="videoHint" style="text-align:center;margin:0 0 8px"></p><div id="videoBox" class="videoBox"></div><p class="cap" id="videoRef" style="text-align:center;margin:6px 0 0"></p></div>
-</section>
-
 <!-- 2b. CRISTO Y LAS ESTRELLAS (Amós 5:8) -->
 <section id="s-christ" class="full" data-title="Cristo y las estrellas" data-time="3 min">
   <div class="head"><h2 class="t"><span class="c5">Cristo</span> <span class="c1">y las estrellas</span></h2><button class="rs">↺ Reiniciar</button></div>
@@ -108,62 +84,26 @@
   </div>
 </section>
 
-<!-- 1b. EL CIELO DE AMÓS: las Pléyades y Orión (Amós 5:8) -->
-<section id="s-sky" data-off class="full" data-title="El cielo de Amós" data-time="5 min">
-  <div class="head"><h2 class="t"><span class="c5">El cielo</span> <span class="c1">de Amós</span></h2><button class="rs">↺ Reiniciar</button></div>
-  <p class="skyVerse"><span id="skyVerse"></span> <small id="skyRef"></small></p>
-  <div class="skyTools" id="skyTools">
-    <button class="modeBtn on" data-view="all">🌌 Las dos</button>
-    <button class="modeBtn" data-view="pleiades">✨ Las Pléyades</button>
-    <button class="modeBtn" data-view="orion">🏹 Orión</button>
+<!-- 2b. EL TEMPLO Y LA LECTURA (fondo: templo sin fondo sobre las estrellas) -->
+<section id="s-templo" class="full" data-title="El templo y la lectura" data-time="5 min">
+  <div class="head"><h2 class="t"><span class="c5">El templo</span> <span class="c1">y nuestra</span> <span class="c3">lectura</span></h2><button class="rs">↺ Arriba</button></div>
+  <div class="bgscroll" id="temploScroll">
+    <div class="intro"><span class="imgcap">El templo: la Casa del Señor</span><button class="scrollHint">⬇ Desliza para verlo</button></div>
+    <div class="bgbody" id="temploBody"></div>
   </div>
-  <div class="skyBox"><canvas id="skyView" aria-label="Las Pléyades y la constelación de Orión"></canvas></div>
-  <div class="card tone2 skyInfo" id="skyInfo" aria-live="polite"></div>
-</section>
-
-<!-- 2. LA SENDA DE LOS CONVENIOS (ScrollStack de React Bits) -->
-<section id="s-senda" data-off class="full" data-title="La senda de los convenios" data-time="10 min">
-  <div class="head"><h2 class="t"><span class="c5">La senda</span> <span class="c1">de los</span> <span class="c3">convenios</span></h2><button class="rs">↺ Arriba</button></div>
-  <div id="sendaStack" style="flex:1;min-height:0;display:flex"></div>
-</section>
-
-<!-- 3. RELACIONA IDEAS -->
-<section id="s-match" data-off data-title="Relaciona ideas" data-time="6 min">
-  <div class="head"><h2 class="t"><span class="c2">Relaciona</span> <span class="c4">las ideas</span></h2><button class="rs">↺ Reiniciar</button></div>
-  <p>Toca un símbolo y luego lo que significa. <b id="matchCount"></b></p>
-  <div class="two"><div id="mL"></div><div id="mR"></div></div>
 </section>
 
 <!-- 4. ¿QUÉ HARÍAS? -->
 <section id="s-apply" class="full" data-title="Tu turno" data-time="10 min">
   <div class="head"><h2 class="t"><span class="c1">Tu turno:</span> <span class="c3">¿qué harías?</span></h2><button class="rs">↺ Reiniciar</button></div>
   <div class="bgscroll" id="applyScroll">
-    <div class="intro"><span class="imgcap">Jonás y Nínive</span><button class="scrollHint">⬇ Desliza para empezar</button></div>
+    <div class="intro"><span class="imgcap">¿Qué harías tú?</span><button class="scrollHint">⬇ Desliza para empezar</button></div>
     <div class="bgbody">
       <div id="apply"></div>
       <div class="card tone1 heart"><b>💭 Para pensar en casa:</b> <span id="homeQ"></span>
         <textarea id="refTxt" rows="2" maxlength="140" placeholder="Escribe tu idea (se queda solo en esta pantalla)…"></textarea>
         <button id="refBtn">💗 Guardarla en mi corazón</button><p class="bigheart" id="refOut"></p></div>
       <p class="note card tone0" style="text-align:center">Aquí nadie se equivoca: platicamos cómo podemos elegir mejor.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 5. MI ÁRBOL FAMILIAR -->
-<section id="s-tree" data-off data-title="Mi árbol familiar" data-time="5 min">
-  <div class="head"><h2 class="t"><span class="c5">Mi árbol</span> <span class="c1">familiar</span></h2><button class="rs">↺ Reiniciar</button></div>
-  <p class="note" style="margin:0">⛰️ «Salvadores en el monte de Sion». Toca las <b>raíces</b>, el <b>tronco</b> y las <b>ramas</b>. <b id="treeCount"></b></p>
-  <div class="treeBox">
-    <div class="tree" id="tree">
-      <button class="tpart branches" data-k="ramas" aria-label="Ramas: Descendientes"><span class="emo">🍃🌿🍃</span><span class="lbl">?</span></button>
-      <button class="tpart trunk" data-k="tronco" aria-label="Tronco: Tú"><span class="emo">🧒</span><span class="lbl">?</span></button>
-      <button class="tpart roots" data-k="raices" aria-label="Raíces: Antepasados"><span class="emo">🌱</span><span class="lbl">?</span></button>
-    </div>
-    <div class="treeInfo">
-      <div class="card tone3 rev" id="treeVerse"></div>
-      <div class="card tone4"><b>❓ Pregunta para pensar</b><p id="treeQ" style="margin:6px 0 0"></p></div>
-      <div class="card tone1"><b>📝 Nombre de un antepasado</b> <small>(opcional, se queda solo en este dispositivo)</small>
-        <input id="ancName" type="text" maxlength="60" placeholder="Escribe un nombre…"></div>
     </div>
   </div>
 </section>
@@ -219,7 +159,7 @@
 <section id="s-week" class="full" data-title="Misión semanal" data-time="4 min">
   <div class="head"><h2 class="t"><span class="c3">Misión</span> <span class="c1">de la semana:</span> <span class="c5">¡saca a Jonás del pez!</span></h2><button class="rs">↺ Reiniciar</button></div>
   <div class="bgscroll" id="weekScroll">
-    <div class="intro"><span class="imgcap">La senda de los convenios nos lleva al templo</span><button class="scrollHint">⬇ Desliza para ver tus misiones</button></div>
+    <div class="intro"><span class="imgcap">Jonás en la playa de Nínive</span><button class="scrollHint">⬇ Desliza para ver tus misiones</button></div>
     <div class="bgbody">
       <div class="card tone4">
         <div class="weekTop"><p style="margin:0"><b>Cada misión que cumplas saca a un Jonás del pez 🐟→🏖️.</b> ¡Sácalos a todos antes del domingo!</p><button class="dice" id="dice">🎲 ¡Elige mi misión!</button></div>
@@ -234,6 +174,67 @@
   </div>
 </section>
 
+<!-- 1. HIMNO -->
+<section id="s-himno" data-off data-title="Himno" data-time="3 min">
+  <div class="head"><h2 class="t"><span class="c5">🎶 Himno</span> <span class="c1">de la clase</span></h2><button class="rs">↺ Reiniciar</button></div>
+  <div class="card tone2 himnoCard">
+    <p class="himnoHint" id="himnoHint"></p>
+    <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="himnoCtl">
+      <button class="big" id="himnoPlay" aria-label="Reproducir o pausar el himno">▶ Escuchar</button>
+      <input type="range" id="himnoSeek" min="0" max="1000" value="0" aria-label="Avance del himno">
+      <span class="himnoTime" id="himnoTime">0:00</span>
+      <label class="himnoVol">🔉 <input type="range" id="himnoVol" min="0" max="100" step="1" aria-label="Volumen de la música"><output id="himnoPct">30%</output></label>
+    </div>
+    <p class="note" id="himnoMsg" hidden></p>
+  </div>
+</section>
+
+<!-- 1b. EL CIELO DE AMÓS: las Pléyades y Orión (Amós 5:8) -->
+<section id="s-sky" data-off class="full" data-title="El cielo de Amós" data-time="5 min">
+  <div class="head"><h2 class="t"><span class="c5">El cielo</span> <span class="c1">de Amós</span></h2><button class="rs">↺ Reiniciar</button></div>
+  <p class="skyVerse"><span id="skyVerse"></span> <small id="skyRef"></small></p>
+  <div class="skyTools" id="skyTools">
+    <button class="modeBtn on" data-view="all">🌌 Las dos</button>
+    <button class="modeBtn" data-view="pleiades">✨ Las Pléyades</button>
+    <button class="modeBtn" data-view="orion">🏹 Orión</button>
+  </div>
+  <div class="skyBox"><canvas id="skyView" aria-label="Las Pléyades y la constelación de Orión"></canvas></div>
+  <div class="card tone2 skyInfo" id="skyInfo" aria-live="polite"></div>
+</section>
+
+<!-- 2. LA SENDA DE LOS CONVENIOS (ScrollStack de React Bits) -->
+<section id="s-senda" data-off class="full" data-title="La senda de los convenios" data-time="10 min">
+  <div class="head"><h2 class="t"><span class="c5">La senda</span> <span class="c1">de los</span> <span class="c3">convenios</span></h2><button class="rs">↺ Arriba</button></div>
+  <div id="sendaStack" style="flex:1;min-height:0;display:flex"></div>
+</section>
+
+<!-- 3. RELACIONA IDEAS -->
+<section id="s-match" data-off data-title="Relaciona ideas" data-time="6 min">
+  <div class="head"><h2 class="t"><span class="c2">Relaciona</span> <span class="c4">las ideas</span></h2><button class="rs">↺ Reiniciar</button></div>
+  <p>Toca un símbolo y luego lo que significa. <b id="matchCount"></b></p>
+  <div class="two"><div id="mL"></div><div id="mR"></div></div>
+</section>
+
+<!-- 5. MI ÁRBOL FAMILIAR -->
+<section id="s-tree" data-off data-title="Mi árbol familiar" data-time="5 min">
+  <div class="head"><h2 class="t"><span class="c5">Mi árbol</span> <span class="c1">familiar</span></h2><button class="rs">↺ Reiniciar</button></div>
+  <p class="note" style="margin:0">⛰️ «Salvadores en el monte de Sion». Toca las <b>raíces</b>, el <b>tronco</b> y las <b>ramas</b>. <b id="treeCount"></b></p>
+  <div class="treeBox">
+    <div class="tree" id="tree">
+      <button class="tpart branches" data-k="ramas" aria-label="Ramas: Descendientes"><span class="emo">🍃🌿🍃</span><span class="lbl">?</span></button>
+      <button class="tpart trunk" data-k="tronco" aria-label="Tronco: Tú"><span class="emo">🧒</span><span class="lbl">?</span></button>
+      <button class="tpart roots" data-k="raices" aria-label="Raíces: Antepasados"><span class="emo">🌱</span><span class="lbl">?</span></button>
+    </div>
+    <div class="treeInfo">
+      <div class="card tone3 rev" id="treeVerse"></div>
+      <div class="card tone4"><b>❓ Pregunta para pensar</b><p id="treeQ" style="margin:6px 0 0"></p></div>
+      <div class="card tone1"><b>📝 Nombre de un antepasado</b> <small>(opcional, se queda solo en este dispositivo)</small>
+        <input id="ancName" type="text" maxlength="60" placeholder="Escribe un nombre…"></div>
+    </div>
+  </div>
+</section>
+
 </main>
 <nav class="bottom">
   <button id="prev" class="ghost">◀ Atrás</button>
@@ -243,7 +244,7 @@
   <button id="home" class="ghost" title="Volver al inicio" aria-label="Volver al inicio">🏠</button>
 </nav>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script type="module" src="main.js?v=2"></script>
-<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='2')m.push('style.css');if(window.__app!==2)m.push('main.js (o content.json, orbitimages.js, scrollstack.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
+<script type="module" src="main.js?v=3"></script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='3')m.push('style.css');if(window.__app!==3)m.push('main.js (o content.json, orbitimages.js, scrollstack.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
 </body>
 </html>
