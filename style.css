@@ -1,5 +1,5 @@
 /* style.css — Valientes: Amós, Abdías y Jonás «Buscad a Jehová y vivid» */
-:root{--v:5;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+:root{--v:6;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
 --b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
 --gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -466,3 +466,26 @@ button.week .kid{position:absolute;right:10px;bottom:8px;background:linear-gradi
 #s-cover>.coverRow{display:block;max-width:none}
 .coverRow .coverImg{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 42%,transparent 100%)}
 .christStage::before{background:radial-gradient(ellipse closest-side at 50% 45%,rgba(150,190,255,.34),rgba(110,150,255,.14) 55%,transparent 100%)}
+
+/* ---- v6: lo que seguía en blanco, ahora de cristal y más tranquilo ---- */
+.artCard{background:rgba(5,9,34,.4);border-color:rgba(170,190,255,.3);color:#f1f4ff;box-shadow:0 6px 22px rgba(0,0,10,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.artCard .artTitle{color:#ffd7a6}
+.artCard .artText{color:#e8ecff}
+.artCard .artTip{color:#cfc8ff}
+.artBtn{background:rgba(255,255,255,.07);color:#f1f4ff;border-color:rgba(170,190,255,.4)}
+.artBtn.on{background:rgba(60,200,130,.22);border-color:#5ee0a0}
+.meaning{background:rgba(255,255,255,.08);border-color:rgba(170,190,255,.45);backdrop-filter:blur(2px)}
+.meaning .blurtxt{color:#e6d4ff}.meaning small{color:#cfd8ff}
+.meaning .blurtxt b{color:#ffb25e}
+.scrollHint{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.32);box-shadow:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.imgcap{background:rgba(5,9,34,.45)!important}
+.musicPop{background:rgba(6,10,36,.82);color:#f1f4ff;border-color:rgba(170,190,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.musicPop small{color:#cfd8ff}
+.musicPop button.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.heart textarea{background:rgba(255,255,255,.08);color:#f1f4ff;border-color:rgba(170,190,255,.4)}
+.heart textarea::placeholder{color:#b9c3ee}
+#s-apply .card b,#s-apply .card p,#s-apply .card span{color:inherit}
+.himnoCard,.himnoCard *{color:inherit}
+.mcard .ins{background:rgba(0,0,0,.2);color:#fff;font-weight:700}
+.mcard .hid::after{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.mcard .hid.q{background:rgba(5,9,34,.55)}

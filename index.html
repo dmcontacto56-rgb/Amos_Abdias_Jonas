@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="orbitimages.css?v=5">
-<link rel="stylesheet" href="scrollstack.css?v=5">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="orbitimages.css?v=6">
+<link rel="stylesheet" href="scrollstack.css?v=6">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -167,7 +167,7 @@
     <div class="bgLayer" id="weekBg"></div>
     <div class="weekStage">
       <div class="card tone4 weekDraw">
-        <div class="weekTop"><p style="margin:0"><b>🎲 A cada niño le toca la misión que caiga.</b> Cada misión cumplida saca a un Jonás del pez.</p><button class="dice" id="dice">🎲 ¡Le toca al siguiente niño!</button></div>
+        <div class="weekTop"><p style="margin:0"><b>🎲 A cada valiente le toca la misión que caiga.</b> Cada misión cumplida saca a un Jonás del pez.</p><button class="dice" id="dice">🎲 ¡Le toca al siguiente valiente!</button></div>
         <p class="myMission" id="myMission" aria-live="polite"></p>
         <p class="lions" id="lions" aria-live="polite"></p>
       </div>
@@ -247,7 +247,7 @@
   <button id="home" class="ghost" title="Volver al inicio" aria-label="Volver al inicio">🏠</button>
 </nav>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script type="module" src="main.js?v=5"></script>
-<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='5')m.push('style.css');if(window.__app!==5)m.push('main.js (o content.json, orbitimages.js, scrollstack.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
+<script type="module" src="main.js?v=6"></script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='6')m.push('style.css');if(window.__app!==6)m.push('main.js (o content.json, orbitimages.js, scrollstack.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
 </body>
 </html>

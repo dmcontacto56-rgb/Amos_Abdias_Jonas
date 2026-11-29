@@ -1,15 +1,15 @@
-import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=5';
-import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=5';
-import { initCursor } from './cursor.js?v=5';
-import { createOrbitImages } from './orbitimages.js?v=5';
-import { createScrollStack } from './scrollstack.js?v=5';
-import { initSky, createSkyViewer } from './cielo.js?v=5';
+import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=6';
+import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=6';
+import { initCursor } from './cursor.js?v=6';
+import { createOrbitImages } from './orbitimages.js?v=6';
+import { createScrollStack } from './scrollstack.js?v=6';
+import { initSky, createSkyViewer } from './cielo.js?v=6';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const shuffle = a => [...a].sort(() => Math.random() - .5);
 const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VER = 5;
+const VER = 6;
 const U = f => encodeURI(f) + '?v=' + VER;   // la versión evita que el navegador use archivos viejos
 const GRAD = 'linear-gradient(135deg,#1c2a78,#4b2579 60%,#8a4bb8)';
 const inits = {};
@@ -30,7 +30,7 @@ function setBg(el, file, clear) {
 async function boot() {
   try { D = await (await fetch('content.json?v=' + VER)).json(); }
   catch (e) { $('#stage').innerHTML = '<p class="card">No se pudo cargar content.json. Abre la página desde GitHub Pages o un servidor local (python servir.py), no con doble clic.</p>'; return; }
-  window.__app = 5;
+  window.__app = 6;
   const M = D.meta;
   setClickSound(U(M.clickSound));
   document.addEventListener('click', click);
@@ -271,10 +271,10 @@ async function boot() {
       b.onclick = () => { const on = b.classList.toggle('lit'); $('.lion', b).textContent = on ? '🏖️' : '🐟'; if (on) { confettiFrom(b, 50); sparkFrom(b, 2.5); cheer(); } upd(); if (box.querySelectorAll('.lit').length === D.week.length) fanfare(); };
       box.append(b);
     });
-    round = []; kidN = 0; $('#myMission').textContent = '🎲 Toca el dado: ¡a cada niño le toca la misión que caiga!';
+    round = []; kidN = 0; $('#myMission').textContent = '🎲 Toca el dado: ¡a cada valiente le toca la misión que caiga!';
     upd();
   };
-  // Dado: a cada niño le toca la misión que caiga; no se repite ninguna hasta que salgan todas
+  // Dado: a cada valiente le toca la misión que caiga; no se repite ninguna hasta que salgan todas
   $('#dice').onclick = () => {
     const btns = [...$('#week').children]; if (!btns.length) return;
     let aviso = '';
@@ -288,8 +288,8 @@ async function boot() {
       btns.forEach(b => b.classList.remove('flash'));
       if (n >= total) {
         const b = btns[idx], w = D.week[idx]; round.push(idx); kidN++;
-        b.append(h('span', 'kid', `Niño ${kidN}`)); b.classList.add('pick');
-        $('#myMission').textContent = `${aviso}🎯 Niño ${kidN}, te tocó: ${w.icon} ${w.d} — ${w.t} (${round.length}/${btns.length})`;
+        b.append(h('span', 'kid', `Valiente ${kidN}`)); b.classList.add('pick');
+        $('#myMission').textContent = `${aviso}🎯 Valiente ${kidN}, misionero o misionera: te tocó ${w.icon} ${w.d} — ${w.t} (${round.length}/${btns.length})`;
         sparkFrom(b, 3); confettiFrom(b, 80); fanfare(); dice.disabled = false; return;
       }
       btns[((idx - (total - 1 - n)) % btns.length + btns.length) % btns.length].classList.add('flash'); sparkle(); n++; setTimeout(spin, 60 + n * 8);
