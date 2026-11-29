@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="orbitimages.css?v=3">
-<link rel="stylesheet" href="scrollstack.css?v=3">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="orbitimages.css?v=4">
+<link rel="stylesheet" href="scrollstack.css?v=4">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -87,9 +87,13 @@
 <!-- 2b. EL TEMPLO Y LA LECTURA (fondo: templo sin fondo sobre las estrellas) -->
 <section id="s-templo" class="full" data-title="El templo y la lectura" data-time="5 min">
   <div class="head"><h2 class="t"><span class="c5">El templo</span> <span class="c1">y nuestra</span> <span class="c3">lectura</span></h2><button class="rs">↺ Arriba</button></div>
-  <div class="bgscroll" id="temploScroll">
-    <div class="intro"><span class="imgcap">El templo: la Casa del Señor</span><button class="scrollHint">⬇ Desliza para verlo</button></div>
-    <div class="bgbody" id="temploBody"></div>
+  <div class="bgwrap">
+    <div class="bgLayer" id="temploBg"></div>
+    <div class="bgscroll" id="temploScroll">
+      <div class="intro"><span class="imgcap">El templo: la Casa del Señor</span><button class="scrollHint">⬇ Desliza para verlo</button></div>
+      <div class="bgbody" id="temploBody"></div>
+      <div class="tempEnd"><span>🏛️ La Casa del Señor</span></div>
+    </div>
   </div>
 </section>
 
@@ -158,18 +162,16 @@
 <!-- 7. MISIÓN DE LA SEMANA -->
 <section id="s-week" class="full" data-title="Misión semanal" data-time="4 min">
   <div class="head"><h2 class="t"><span class="c3">Misión</span> <span class="c1">de la semana:</span> <span class="c5">¡saca a Jonás del pez!</span></h2><button class="rs">↺ Reiniciar</button></div>
-  <div class="bgscroll" id="weekScroll">
-    <div class="intro"><span class="imgcap">Jonás en la playa de Nínive</span><button class="scrollHint">⬇ Desliza para ver tus misiones</button></div>
-    <div class="bgbody">
-      <div class="card tone4">
-        <div class="weekTop"><p style="margin:0"><b>Cada misión que cumplas saca a un Jonás del pez 🐟→🏖️.</b> ¡Sácalos a todos antes del domingo!</p><button class="dice" id="dice">🎲 ¡Elige mi misión!</button></div>
-        <p class="lions" id="lions" aria-live="polite"></p>
+  <div class="bgwrap" id="weekWrap">
+    <div class="bgLayer" id="weekBg"></div>
+    <div class="weekStage">
+      <div class="card tone4 weekDraw">
+        <div class="weekTop"><p style="margin:0"><b>🎲 A cada niño le toca la misión que caiga.</b> Cada misión cumplida saca a un Jonás del pez.</p><button class="dice" id="dice">🎲 ¡Le toca al siguiente niño!</button></div>
         <p class="myMission" id="myMission" aria-live="polite"></p>
+        <p class="lions" id="lions" aria-live="polite"></p>
       </div>
       <div class="weekGrid" id="week"></div>
-      <p style="text-align:center;margin:0"><b id="weekCount"></b></p>
-      <img class="logo" id="logoEnd" alt="Símbolo de La Iglesia de Jesucristo de los Santos de los Últimos Días">
-      <p style="text-align:center;margin:0"><button id="homeEnd" class="big">🏠 Volver al inicio</button></p>
+      <div class="weekFoot"><b id="weekCount"></b><img class="logo" id="logoEnd" alt="Símbolo de La Iglesia de Jesucristo de los Santos de los Últimos Días"><button id="homeEnd" class="big">🏠 Volver al inicio</button></div>
     </div>
   </div>
 </section>
@@ -244,7 +246,7 @@
   <button id="home" class="ghost" title="Volver al inicio" aria-label="Volver al inicio">🏠</button>
 </nav>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script type="module" src="main.js?v=3"></script>
-<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='3')m.push('style.css');if(window.__app!==3)m.push('main.js (o content.json, orbitimages.js, scrollstack.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
+<script type="module" src="main.js?v=4"></script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='4')m.push('style.css');if(window.__app!==4)m.push('main.js (o content.json, orbitimages.js, scrollstack.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
 </body>
 </html>

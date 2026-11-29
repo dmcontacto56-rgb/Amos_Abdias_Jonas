@@ -315,13 +315,13 @@
     {
       "icon": "🏛️",
       "d": "Mira el templo",
-      "t": "Mira una foto del templo y platica qué promesas haces en la senda de los convenios.",
+      "t": "Mira una foto del templo y platica de las promesas de la senda de los convenios.",
       "r": "Abdías 1:21"
     },
     {
       "icon": "🎬",
       "d": "Cine en familia",
-      "t": "Mira con tus papás «Jonás el profeta» en Relatos del Antiguo Testamento (Biblioteca del Evangelio).",
+      "t": "Mira con tus papás «Jonás el profeta» en Relatos del Antiguo Testamento.",
       "r": "Jonás 1–4"
     }
   ],
@@ -385,7 +385,7 @@
     "verse": "…buscad al que hizo a las Pléyades y el Orión, y las tinieblas vuelve en mañana y hace oscurecer el día como noche; el que llama a las aguas del mar y las derrama sobre la faz de la tierra: Jehová es su nombre;",
     "ref": "Amós 5:8",
     "hint": "👆 Toca el texto para ver el cielo",
-    "show": "📜 Mostrar el texto"
+    "show": "📜 Ver texto"
   },
   "himno": {
     "t": "Música de la clase",

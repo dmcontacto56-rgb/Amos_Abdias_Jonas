@@ -1,15 +1,16 @@
-import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=3';
-import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=3';
-import { initCursor } from './cursor.js?v=3';
-import { createOrbitImages } from './orbitimages.js?v=3';
-import { createScrollStack } from './scrollstack.js?v=3';
-import { initSky, createSkyViewer } from './cielo.js?v=3';
+import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=4';
+import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=4';
+import { initCursor } from './cursor.js?v=4';
+import { createOrbitImages } from './orbitimages.js?v=4';
+import { createScrollStack } from './scrollstack.js?v=4';
+import { initSky, createSkyViewer } from './cielo.js?v=4';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const shuffle = a => [...a].sort(() => Math.random() - .5);
 const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const U = encodeURI;
+const VER = 4;
+const U = f => encodeURI(f) + '?v=' + VER;   // la versión evita que el navegador use archivos viejos
 const GRAD = 'linear-gradient(135deg,#1c2a78,#4b2579 60%,#8a4bb8)';
 const inits = {};
 /* Clase corta: las secciones con data-off no se muestran (siguen en el código para volver a activarlas) */
@@ -27,9 +28,9 @@ function setBg(el, file, clear) {
 }
 
 async function boot() {
-  try { D = await (await fetch('content.json')).json(); }
+  try { D = await (await fetch('content.json?v=' + VER)).json(); }
   catch (e) { $('#stage').innerHTML = '<p class="card">No se pudo cargar content.json. Abre la página desde GitHub Pages o un servidor local (python servir.py), no con doble clic.</p>'; return; }
-  window.__app = 3;
+  window.__app = 4;
   const M = D.meta;
   setClickSound(U(M.clickSound));
   document.addEventListener('click', click);
@@ -42,7 +43,7 @@ async function boot() {
   ci.onerror = () => { const g = h('div', 'coverGrad', '⛵🐟'); ci.replaceWith(g); };
   ci.src = U(M.cover);
   setBg($('#applyScroll'), M.templo, true);
-  setBg($('#weekScroll'), M.playa); setBg($('#temploScroll'), M.templo, true);
+  setBg($('#weekBg'), M.playa, true); setBg($('#temploBg'), M.templo, true);
   initNav(); initTimer(); initControls(); initNudge(); initBgScroll();
   /* ---- 1. Música de la clase: suena todo el tiempo (en bucle), con su propio volumen, independiente de 🔊 y de los demás sonidos ---- */
   const au = new Audio(); au.loop = true; au.preload = 'auto';
@@ -178,7 +179,10 @@ async function boot() {
 
   /* ---- 2b. El templo y la lectura: reflexión que une Amós, Abdías y Jonás con el templo ---- */
   inits['s-templo'] = () => {
-    const T = D.templo, body = $('#temploBody'), sc = $('#temploScroll'); sc.scrollTop = 0;
+    const T = D.templo, body = $('#temploBody'), sc = $('#temploScroll'), layer = $('#temploBg'); sc.scrollTop = 0;
+    const blur = () => { const max = sc.scrollHeight - sc.clientHeight, p = max > 0 ? Math.min(1, sc.scrollTop / max) : 0; layer.style.filter = `blur(${((1 - p) * 14).toFixed(1)}px)`; layer.style.opacity = (.6 + .4 * p).toFixed(2); };
+    if (!sc.dataset.blur) { sc.dataset.blur = 1; sc.addEventListener('scroll', blur, { passive: true }); addEventListener('resize', blur); }
+    requestAnimationFrame(blur);
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     body.innerHTML = `<div class="temploPics"><figure><img src="${U(M.templo1)}" alt="${esc(T.cap1)}"><figcaption>${esc(T.cap1)}</figcaption></figure><figure><img src="${U(M.templo2)}" alt="${esc(T.cap2)}"><figcaption>${esc(T.cap2)}</figcaption></figure></div>
       <div class="temploGrid">${D.temploAp.items.map((it, i) => `<div class="card tone${(i + 2) % 5} temploItem"><h3><span class="ic">${it.icon}</span> ${esc(it.tema)}</h3><p class="apVis">${esc(it.visual)}</p><p>${esc(it.ejemplo)}</p><p class="tv"><small>${esc(it.ref)}</small></p></div>`).join('')}</div>`;
@@ -249,6 +253,7 @@ async function boot() {
 
   /* ---- 6. Misión de la semana: cada misión cumplida saca a un Jonás del pez ---- */
   const KEY = 'valientes-amos-week';
+  let round = [], kidN = 0;   // misiones ya repartidas en esta ronda (no se repiten hasta que salgan todas)
   inits['s-week'] = () => {
     const box = $('#week'); box.innerHTML = ''; let saved = [];
     try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { /* sin almacenamiento */ }
@@ -266,24 +271,28 @@ async function boot() {
       b.onclick = () => { const on = b.classList.toggle('lit'); $('.lion', b).textContent = on ? '🏖️' : '🐟'; if (on) { confettiFrom(b, 50); sparkFrom(b, 2.5); cheer(); } upd(); if (box.querySelectorAll('.lit').length === D.week.length) fanfare(); };
       box.append(b);
     });
-    $('#myMission').textContent = ''; $('#weekScroll').scrollTop = 0;
+    round = []; kidN = 0; $('#myMission').textContent = '🎲 Toca el dado: ¡a cada niño le toca la misión que caiga!';
     upd();
   };
-  // Dado: las tarjetas parpadean una por una y se detiene en una misión al azar
+  // Dado: a cada niño le toca la misión que caiga; no se repite ninguna hasta que salgan todas
   $('#dice').onclick = () => {
     const btns = [...$('#week').children]; if (!btns.length) return;
-    const pool = btns.filter(b => !b.classList.contains('lit')); const list = pool.length ? pool : btns;
-    const pick = list[Math.floor(Math.random() * list.length)];
+    let aviso = '';
+    if (round.length >= btns.length) { round = []; kidN = 0; btns.forEach(b => $('.kid', b)?.remove()); aviso = '🔄 ¡Ya salieron todas! Nueva ronda. '; }
+    const pool = btns.map((_, i) => i).filter(i => !round.includes(i));
+    const idx = pool[Math.floor(Math.random() * pool.length)];
     btns.forEach(b => b.classList.remove('pick', 'flash'));
-    let n = 0; const total = calm() ? 0 : 14;
+    const dice = $('#dice'); dice.disabled = true;
+    const total = calm() ? 0 : 16; let n = 0;
     const spin = () => {
       btns.forEach(b => b.classList.remove('flash'));
       if (n >= total) {
-        pick.classList.add('pick'); pick.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
-        $('#myMission').textContent = `🎯 Tu misión especial: ${D.week[btns.indexOf(pick)].d}`;
-        sparkFrom(pick, 3); confettiFrom(pick, 80); fanfare(); return;
+        const b = btns[idx], w = D.week[idx]; round.push(idx); kidN++;
+        b.append(h('span', 'kid', `Niño ${kidN}`)); b.classList.add('pick');
+        $('#myMission').textContent = `${aviso}🎯 Niño ${kidN}, te tocó: ${w.icon} ${w.d} — ${w.t} (${round.length}/${btns.length})`;
+        sparkFrom(b, 3); confettiFrom(b, 80); fanfare(); dice.disabled = false; return;
       }
-      btns[n % btns.length].classList.add('flash'); sparkle(); n++; setTimeout(spin, 70 + n * 12);
+      btns[((idx - (total - 1 - n)) % btns.length + btns.length) % btns.length].classList.add('flash'); sparkle(); n++; setTimeout(spin, 60 + n * 8);
     };
     spin();
   };
