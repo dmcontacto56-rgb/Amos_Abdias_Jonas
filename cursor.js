@@ -1,7 +1,7 @@
 /* Cursor "gota" en JavaScript puro: crece y cambia de color sobre lo tocable,
    respira y suelta burbujas cuando se queda quieto, y salpica al hacer clic. */
 export function initCursor(o = {}) {
-  const opt = { color: '#3B82F6', size: 44, trail: 16, lag: 0.55, splashCount: 13, splashSpeed: 0.5, splashSize: 0.5, ...o };
+  const opt = { color: '#3B82F6', size: 44, trail: 16, lag: 0.55, splashCount: 0, splashSpeed: 0.5, splashSize: 0.5, ...o };
   if (matchMedia('(pointer:coarse)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const c = document.createElement('canvas'); c.className = 'blob-cursor'; c.style.opacity = 0; document.body.append(c);
   const x = c.getContext('2d');

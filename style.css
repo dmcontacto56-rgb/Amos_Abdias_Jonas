@@ -1,5 +1,5 @@
 /* style.css — Valientes: Amós, Abdías y Jonás «Buscad a Jehová y vivid» */
-:root{--v:6;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+:root{--v:7;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
 --b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
 --gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -489,3 +489,16 @@ button.week .kid{position:absolute;right:10px;bottom:8px;background:linear-gradi
 .mcard .ins{background:rgba(0,0,0,.2);color:#fff;font-weight:700}
 .mcard .hid::after{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
 .mcard .hid.q{background:rgba(5,9,34,.55)}
+
+/* ---- v7: el mar de la portada baja hasta el botón y se mueve con el mouse ---- */
+#s-cover>.coverSea{position:absolute;z-index:0;left:50%;top:calc(100vh - 350px);bottom:-48px;width:100vw;pointer-events:none;
+  background-repeat:no-repeat;background-size:100% 320%;background-position:center bottom;
+  transform:translate(calc(-50% + var(--px,0) * -12px),calc(var(--py,0) * -6px));transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 230px,#000 calc(100% - 60px),transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent 0,#000 230px,#000 calc(100% - 60px),transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);
+  mask-composite:intersect;animation:seaSwell 11s ease-in-out infinite}
+@keyframes seaSwell{0%,100%{background-position:48% bottom}50%{background-position:52% bottom}}
+#s-cover .coverImg{transform:translate3d(calc(var(--px,0) * -22px),calc(var(--py,0) * -14px),0) scale(1.07);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+body.calm #s-cover .coverImg{transform:scale(1.07)}
+body.calm #s-cover>.coverSea{transform:translateX(-50%)}

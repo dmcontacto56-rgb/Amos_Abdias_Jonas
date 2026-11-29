@@ -3,7 +3,7 @@ const canvas = document.getElementById('fx');
 const g = canvas.getContext('2d');
 const COLORS = ['#0887F5', '#24B5EF', '#7CB8F0', '#C97BF0', '#9589EB', '#ffd54a'];
 const RAINBOW = ['#ff4d6d', '#ff8c42', '#ffd23f', '#5ce07a', '#24B5EF', '#0887F5', '#9a6bff', '#ff4dd2', '#ffffff'];
-let parts = [], rings = [], sparks = [], dots = [], running = false;
+let parts = [], rings = [], sparks = [], dots = [], waves = [], running = false;
 const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion:reduce)').matches;
 function resize() { const d = devicePixelRatio || 1; canvas.width = innerWidth * d; canvas.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0); }
 addEventListener('resize', resize); resize();
@@ -18,6 +18,18 @@ function frame(now) {
   }
   rings = rings.filter(r => r.a > 0.02);
   for (const r of rings) { r.r += r.v; r.a *= 0.93; g.globalAlpha = r.a; g.strokeStyle = r.c; g.lineWidth = 3; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 6.28); g.stroke(); }
+  /* ondas de agua: anillos elípticos (superficie del agua) que se expanden y se desvanecen */
+  waves = waves.filter(w => now - w.t0 - w.delay < w.dur);
+  for (const w of waves) {
+    const p = (now - w.t0 - w.delay) / w.dur; if (p < 0) continue;
+    const e = 1 - Math.pow(1 - p, 2.2), rx = w.max * e, ry = rx * .58, a = Math.pow(1 - p, 1.6);
+    g.save(); g.shadowColor = 'rgba(120,200,255,.8)'; g.shadowBlur = 10;
+    g.globalAlpha = a * .85; g.strokeStyle = 'rgba(200,238,255,1)'; g.lineWidth = 2.4 * (1 - p) + .6;
+    g.beginPath(); g.ellipse(w.x, w.y, rx, ry, 0, 0, 6.2832); g.stroke();
+    g.shadowBlur = 0; g.globalAlpha = a * .35; g.strokeStyle = 'rgba(255,255,255,1)'; g.lineWidth = 1;
+    g.beginPath(); g.ellipse(w.x, w.y - 1.5, rx, ry, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();   // reflejo de luz arriba
+    g.restore();
+  }
   /* chispas: rayitos que salen disparados y se acortan */
   sparks = sparks.filter(s => now - s.t0 < s.dur);
   g.lineCap = 'round';
@@ -35,7 +47,7 @@ function frame(now) {
     g.globalAlpha = Math.max(0, d.life); g.fillStyle = d.c; g.beginPath(); g.arc(d.x, d.y, d.r * d.life + .5, 0, 6.28); g.fill();
   }
   g.globalAlpha = 1;
-  if (parts.length || rings.length || sparks.length || dots.length) requestAnimationFrame(frame); else { running = false; g.clearRect(0, 0, innerWidth, innerHeight); }
+  if (parts.length || rings.length || sparks.length || dots.length || waves.length) requestAnimationFrame(frame); else { running = false; g.clearRect(0, 0, innerWidth, innerHeight); }
 }
 const go = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
 
@@ -50,7 +62,10 @@ export function confetti(x, y, n = 45) {
 /* Ondas de agua: tres anillos que se expanden donde se toca */
 export function ripple(x, y) {
   if (calm()) return;
-  [0, 1, 2].forEach(i => setTimeout(() => { rings.push({ x, y, r: 6, v: 2.6 + i * .5, a: .75, c: i % 2 ? '#C97BF0' : '#24B5EF' }); go(); }, i * 110));
+  const t0 = performance.now();
+  [[0, 150], [120, 210], [250, 270], [390, 330]].forEach(([delay, max]) => waves.push({ x, y, t0, delay, max, dur: 1250 }));
+  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 1.6, v = 2.5 + Math.random() * 3; dots.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, r: 2 + Math.random() * 1.6, c: '#bfe9ff', life: 1 }); }   // gotitas
+  go();
 }
 /* Chispas de colores: dos coronas de rayos + puntitos (power = 1 normal, 2–3 para celebrar) */
 export function sparkBurst(x, y, power = 1) {

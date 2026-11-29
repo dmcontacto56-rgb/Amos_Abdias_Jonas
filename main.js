@@ -1,15 +1,15 @@
-import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=6';
-import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=6';
-import { initCursor } from './cursor.js?v=6';
-import { createOrbitImages } from './orbitimages.js?v=6';
-import { createScrollStack } from './scrollstack.js?v=6';
-import { initSky, createSkyViewer } from './cielo.js?v=6';
+import { setClickSound, click, cheer, fanfare, sparkle, oops, setMuted, isMuted } from './audio.js?v=7';
+import { confettiFrom, shake, ripple, sparkBurst, sparkFrom } from './effects.js?v=7';
+import { initCursor } from './cursor.js?v=7';
+import { createOrbitImages } from './orbitimages.js?v=7';
+import { createScrollStack } from './scrollstack.js?v=7';
+import { initSky, createSkyViewer } from './cielo.js?v=7';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const shuffle = a => [...a].sort(() => Math.random() - .5);
 const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VER = 6;
+const VER = 7;
 const U = f => encodeURI(f) + '?v=' + VER;   // la versión evita que el navegador use archivos viejos
 const GRAD = 'linear-gradient(135deg,#1c2a78,#4b2579 60%,#8a4bb8)';
 const inits = {};
@@ -30,18 +30,18 @@ function setBg(el, file, clear) {
 async function boot() {
   try { D = await (await fetch('content.json?v=' + VER)).json(); }
   catch (e) { $('#stage').innerHTML = '<p class="card">No se pudo cargar content.json. Abre la página desde GitHub Pages o un servidor local (python servir.py), no con doble clic.</p>'; return; }
-  window.__app = 6;
+  window.__app = 7;
   const M = D.meta;
   setClickSound(U(M.clickSound));
   document.addEventListener('click', click);
   // Cada toque: ondas de agua + muchas chispas de colores
-  addEventListener('pointerdown', e => { ripple(e.clientX, e.clientY); sparkBurst(e.clientX, e.clientY, 1.3); });
+  addEventListener('pointerdown', e => { ripple(e.clientX, e.clientY); });
   initCursor();
   initSky($('#sky'));
   $('#logoEnd').onerror = e => { e.target.hidden = true; }; $('#logoEnd').src = U(M.logo);
   const ci = $('#coverImg');
   ci.onerror = () => { const g = h('div', 'coverGrad', '⛵🐟'); ci.replaceWith(g); };
-  ci.src = U(M.cover);
+  ci.src = U(M.cover); $('#coverSea').style.backgroundImage = `url("${U(M.cover)}")`;
   setBg($('#applyScroll'), M.templo, true);
   setBg($('#weekBg'), M.playa, true); setBg($('#temploBg'), M.templo, true);
   initNav(); initTimer(); initControls(); initNudge(); initBgScroll();
@@ -86,6 +86,13 @@ async function boot() {
   $('#himnoHint').textContent = D.himno.hint;
   inits['s-himno'] = () => { hymnUi(); };   // reiniciar la sección no corta la música
   $('#goBtn').onclick = e => { sparkFrom(e.currentTarget, 3); confettiFrom(e.currentTarget, 120); fanfare(); setTimeout(() => show(1), 600); };
+
+  /* Portada: la imagen del mar se mueve con el mouse (capas con distinta profundidad) */
+  const cv = $('#s-cover');
+  addEventListener('pointermove', e => {
+    if (calm() || !cv.classList.contains('on')) return;
+    cv.style.setProperty('--px', (e.clientX / innerWidth * 2 - 1).toFixed(3)); cv.style.setProperty('--py', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+  }, { passive: true });
 
   /* ---- 0. Portada: AMÓS · ABDÍAS · JONÁS aparecen letra por letra; la respuesta se revela al tocar ---- */
   const NAMES = [['AMÓS', 'c1'], ['ABDÍAS', 'c3'], ['JONÁS', 'c5']];
